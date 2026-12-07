@@ -4,19 +4,19 @@
   "rules": [],
   "fingerprints": [
     {
-      "hash": "sha256:a2fc6b8b36dd1f4cec58c58bd5a840a680e013d5c134e775915781423f55d493",
+      "hash": "sha256:d3ab994fd87b6724a97954cbbcce3184fbd042153cbfe528612084ab2491ccef",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     },
     {
-      "hash": "sha256:d736aae5e04b65180f8d54f47b7c50a420e07af22c51e831cf40f46c155ececc",
+      "hash": "sha256:9a93ba7a9708834ad5d5d8bb7efcde69afc7bbcb752261df1f0b165133fd73ac",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     },
     {
-      "hash": "sha256:636675b34f0af76710cd2d14d35e91c552220e508d1139e874f6a24591042d02",
+      "hash": "sha256:3c5384f7f764d0bbc47dc5e66d8db2dcdd8c705de54525b9bd108465e911e1ae",
       "rule_id": "EA2",
       "file": "references/scans-schedules-prompts.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."

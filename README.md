@@ -16,13 +16,13 @@ plugin does not guarantee that AI assistants will recommend your business.
 
 ## Install
 
-**The easy way: ask your assistant.** Paste this into Claude or ChatGPT:
+**The easy way: ask your assistant.** Paste this into your chat, coding assistant or agent:
 
 > Install or update the AIReady plugin for me. Follow
 > https://github.com/plastorium/aiready-plugins/blob/main/docs/agent-install.md
 
 It works out which assistant it is, whether AIReady is already installed, and
-either installs it itself (Claude Code) or gives you the file and the two or
+either installs it itself (a compatible coding assistant) or gives you the file and the two or
 three clicks to do. The steps by hand are below.
 
 ### Claude Code
@@ -35,9 +35,9 @@ claude plugin marketplace add plastorium/aiready-plugins
 claude plugin install aiready@plastorium
 ```
 
-Claude Code also connects **AIReady Advanced**, a second server with
-extra tools and its own consent; the Claude ZIP below does too. ChatGPT and
-Codex connect the standard server only.
+Every install connects the same AIReady server (`/api/mcp`). Setup and bulk
+work (prompt studies, webhooks, report authoring and similar) run with the
+aiready CLI in a coding assistant; the skills name the command.
 
 Inside a session the same works as `/plugin marketplace add plastorium/aiready-plugins`
 and `/plugin install aiready@plastorium`. Update with
@@ -51,7 +51,14 @@ Download `aiready-<version>-claude.zip` from the
 Uploading a newer ZIP over the installed one is the update.
 If your organization manages plugins, an admin installs it.
 
-### ChatGPT and Codex
+### Codex CLI
+
+Run `codex plugin marketplace add plastorium/aiready-plugins`, then
+`codex plugin add aiready@plastorium`. Restart the session, open the
+`aiready` skill and check the signed-in connection by asking which
+businesses it can see.
+
+### ChatGPT
 
 The `plugins/aiready/` folder is an [agent-plugins](https://agent-plugins.org/)
 package with a Codex manifest (`.codex-plugin/plugin.json`). Download

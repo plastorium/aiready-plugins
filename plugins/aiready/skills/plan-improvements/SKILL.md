@@ -12,8 +12,8 @@ AIReady already holds, and keep "done", "confirmed" and "worked" apart.
 
 ## Core rules (shared by every AIReady skill)
 
-1. **Tools are the truth.** Each tool serves one thing the person wants and runs the steps behind it: call the one whose description fits, with its live schema, and follow the `next` hints its result returns. Never chain lower-level steps or pick storage yourself. A web feature is not a chat tool. Every ID, number, target, citation, job, schedule and URL you give comes from an AIReady tool result or the person, or is calculated from them; anything else is _unmeasured_: say so, never as zero or a negative finding.
-2. **No AIReady tools = not connected.** Without `whoami` and `businesses` (a business id already known from an earlier result in this conversation needs no `businesses` call, so it counts as connected), say AIReady is not connected and give the steps: the chat app's settings → Apps → AIReady → Connect, sign in, approve. The connection is what is missing; answer from AIReady only.
+1. **Operations are the truth.** A step that names an operation (`visibility`, `measure_plan`) calls the connected AIReady tool of that name; when no connected AIReady tool has that name but the aiready CLI is set up in a terminal, it runs the `aiready` form the skill or its reference gives for that step (`prompts_restore` on a disabled question is `aiready prompts-enable`), else `aiready <name>` with `_` as `-` (`aiready measure-plan`) and the arguments as flags, after `aiready status` shows the CLI reaches the same account and business (if not, stop and ask the person to reconnect it); with neither, say the step needs AIReady connected and stop. Each operation serves one thing the person wants and runs the steps behind it: call the one whose description fits, with its live schema, and follow the `next` hints its result returns. Never chain lower-level steps or pick storage yourself. A web feature is not a chat tool. Every ID, number, target, citation, job, schedule and URL you give comes from an AIReady tool result or the person, or is calculated from them; anything else is _unmeasured_: say so, never as zero or a negative finding.
+2. **Check the connection.** Use the connected AIReady tools. With only a lasting terminal, check the configured CLI with `aiready doctor` and a read from `aiready help`; use the commands it lists within the granted access. In a cloud shell with CLI 0.6.0+ and no sign-in, run `aiready login --device` when asked to connect. Give the person the verification link and short code, and keep the command running while they approve in their own browser. If device login is unavailable, use AIReady’s Connections page for terminal setup. In chat, offer the plugin or remote MCP with OAuth (Apps → AIReady → Connect). Report a connection only after a successful account, project or shared-report read.
 3. **Account, then business.** `whoami` or `businesses` (or `reports` for shared reports), then the one in question; several → a write asks once which one, before acting, and keeps it. A read with no business named: make the read without one; if the result carries `selection` (the business the person viewed last), say its `confirmation` in one line, as written, and carry on; never compose your own. A result with candidates: ask once which one, and keep it. Read and write only inside it. Tools take a business by its name or website, never its id unless a result asks for one (the person sees it on approval cards); a competitor, task or report by name, website or id. A result with candidates means the name was ambiguous: ask the person which one, never pick. A business you cannot see: say so; use only their own data. A report's title ("the September report") names a report, never a business, and the person who sent it ("the report Anna sent") names neither: find the report by its title, or list `reports` and pick it there.
 4. **Existing evidence first.** Run your Workflow's reads before answering. Pass names and IDs exactly as the person or a result gave them. An id argument (`projectId`, `reportId`, `scanId`) is one a result returned: never a placeholder such as `active`, an empty value, or a name in an id field; with no id yet, call the listing tool (`businesses`, `reports`) first. A date-time argument is ISO 8601 with time and offset (`2026-09-01T00:00:00-07:00`); resolve "last month" from today in the business's time zone. Reuse a result you already hold instead of reading it again. After an error, change the arguments it names and retry once. Reuse what AIReady already holds. Ask at most three short questions, each changing identity, scope or the next step.
 5. **Read-only by default; act when asked.** A message that asks for no change gets reads, and the turn ends on the answer. A change the person asked for (measurements, schedules, report create/publish, task decisions, profile, question and competitor changes) runs at once. Write only what the person asked for, or agreed to once proposed, within their abilities and quota: call the write, never ask "shall I?" first, send only what changes, then say what ran and what it cost from the result's `effect`. A status of executed or already_done means it is done: never repeat the call. Say a field changed only when the write's result shows it changed. Write tool missing or refused → say nothing was saved, why (e.g. no `projects.write`) and the fix; a scan refused as a repeat or over the daily limit → explain the reason, do not retry.
@@ -27,13 +27,14 @@ AIReady already holds, and keep "done", "confirmed" and "worked" apart.
 13. **Cost gets a real answer.** Reading, explaining and adding a business are free. After anything that spends (measuring, discovery, retries, AI drafts), say what it used from the quota or credits and how much remains, from the `effect`; when the person asks what something would cost, answer from `measure_plan` first. Full rules: `mcp-workflows.md` § Cost. For plan and price details, point to the web app with no pitch or upgrade offer.
 14. **Only what you saw.** Never list, rank, count or group items you did not see: every list, top-N, total and grouping you give is built from rows a tool result returned. A list marked `partial`, `truncated`, `citationsTruncated` or `hasMore` is the start of a longer one: page on when the tool offers it, otherwise say "the first N" or "at least N", with no total, rank or "none" beyond them. A count the result states (e.g. per-status counts) is quoted as the result's figure.
 15. **Unknown is a verdict.** In any audit verdict (a fact correct, a listing present, a page passing, a feature ahead), a point with no evidence in the results is `unknown`, said in those words with what would settle it: never pass or fail, right or wrong, yes or no.
+16. **`aiready <command>` is a terminal step.** A step written as `aiready <command>` is done with the aiready CLI, not on this connection. With a terminal where the person has set it up, run `aiready <command>` (`aiready status` first, `aiready help <command>` for flags). Without one, say that step is done in a coding assistant (Claude Code, Codex) with that command, set up from the AIReady Connections page, and stop; never imitate it with other tools. A refusal whose `terminalStep` is set is this step: use its `command`, point the person to its `setupPath` (a page on the AIReady site), and never install `cliPackage` without the person asking. When its `covers` is `arguments` or `output`, only its `parts` are the terminal step; do the rest of the request here.
 
 <!-- aiready-core:end -->
 
 **Read before you call:** [plans-and-tasks.md](references/plans-and-tasks.md)
-before `task_update` or `work_log*` (decisions, lifecycle, verification ladder, what chat cannot
+before `task_update` or `aiready work-log*` (decisions, lifecycle, verification ladder, what chat cannot
 change); [briefs-and-publishing.md](references/briefs-and-publishing.md) before
-`brief` or any `publication_*` or `topic_improvement*` call (briefs,
+`brief` or any `aiready publication-*` or `aiready topic-improvement*` call (briefs,
 confirmations, published assets, lever shipments). Shared: on a refusal, a scope or a cost question, [core-rules.md](../aiready/references/core-rules.md) and [mcp-workflows.md](../aiready/references/mcp-workflows.md) (scopes, refusals, cost).
 The plan as a CSV, TSV or Markdown table: where code runs, format the tasks with `scripts/export-plan.mjs` ([scripts.md](references/scripts.md)).
 
@@ -77,25 +78,29 @@ resolve a title; candidates → ask which).
    marks its tasks done in the same call (free), even where a work log is
    also listed: work on a plan task is never logged. Candidates → ask which.
    X matches no recommendation or task → off-plan work is recorded with
-   `work_log_record` (`status: done`, and `occurredAt` when they say
+   `aiready work-log-record` (`status: done`, and `occurredAt` when they say
    when). Done when
    the result shows it done.
 
    Done records their word, not a check: AIReady confirms it, and any
    visibility change, only after a later scan (**run-a-scan** if they ask).
-   Owner or due date → set on the web Plan (`planUrl`) or with a
-   per-operation (Advanced) task tool; `task_update` records decisions only.
+   "That isn't finished after all" → `task_update` decision reopen puts a
+   task marked done back to open (only before AIReady confirms it).
+   Owner or due date → set on the web Plan (`planUrl`) or with
+   `aiready action-item-update` (CLI); `task_update` records decisions only.
 
 6. **Briefs and publishing:** for a publication recommendation, `brief`
    returns its brief, creating it if missing (free); give its substance in
    the chat for hand-off, with the page checks in
    [geo-content-checklist.md](references/geo-content-checklist.md) labelled as
-   hypotheses to test, not proven drivers. The AI draft, the pre-publication screen,
-   regenerating a brief and recording a page or placement that went live use
-   the per-operation (Advanced) tools (`publication_asset_record`, then
-   `publication_asset_mark_published`, Advanced too) when asked. A shipped
+   hypotheses to test, not proven drivers. When asked, these are CLI
+   steps: the AI draft `aiready publication-brief-draft`, the pre-publication
+   screen `aiready publication-brief-screen`, regenerating a brief
+   `aiready publication-brief-regenerate`, and recording a page or placement
+   that went live `aiready publication-asset-record`, then
+   `aiready publication-asset-mark-published` once it is live. A shipped
    lever for a topic is recorded on the person's word with
-   `topic_improvement_record`. None of these is a measurement. Done when the brief's
+   `aiready topic-improvement-record`. None of these is a measurement. Done when the brief's
    substance or the saved record is in the reply.
 7. **Finished work.** A task's status (done, still flagged or not) comes
    from `next_steps`, as plans-and-tasks.md sets out. Whether the work changed

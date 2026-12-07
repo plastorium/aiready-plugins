@@ -4,13 +4,13 @@
   "rules": [],
   "fingerprints": [
     {
-      "hash": "sha256:322472b16ded27cc7a62e72d8e5f25956c8b860114f521158d5f4a1c3255ea7d",
+      "hash": "sha256:4d06d876ea988b1ae70e642941688005c3c592c25542f8afd965b417dcc1d6eb",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     },
     {
-      "hash": "sha256:d732251985759ce0692983889e324a5d396564bb936863ab4835cd95ae4394c5",
+      "hash": "sha256:4bf0985e3ed46e56349c10be3b8c81ca3bbe6665896d78e79857d4f5d058161e",
       "rule_id": "RA2",
       "file": "references/plans-and-tasks.md",
       "reason": "Saves only the person's own preferences and tasks, and only when the person asks AIReady to remember or track something; nothing is persisted on the assistant's own initiative."

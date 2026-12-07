@@ -13,8 +13,8 @@ estimates.
 
 ## Core rules (shared by every AIReady skill)
 
-1. **Tools are the truth.** Each tool serves one thing the person wants and runs the steps behind it: call the one whose description fits, with its live schema, and follow the `next` hints its result returns. Never chain lower-level steps or pick storage yourself. A web feature is not a chat tool. Every ID, number, target, citation, job, schedule and URL you give comes from an AIReady tool result or the person, or is calculated from them; anything else is _unmeasured_: say so, never as zero or a negative finding.
-2. **No AIReady tools = not connected.** Without `whoami` and `businesses` (a business id already known from an earlier result in this conversation needs no `businesses` call, so it counts as connected), say AIReady is not connected and give the steps: the chat app's settings → Apps → AIReady → Connect, sign in, approve. The connection is what is missing; answer from AIReady only.
+1. **Operations are the truth.** A step that names an operation (`visibility`, `measure_plan`) calls the connected AIReady tool of that name; when no connected AIReady tool has that name but the aiready CLI is set up in a terminal, it runs the `aiready` form the skill or its reference gives for that step (`prompts_restore` on a disabled question is `aiready prompts-enable`), else `aiready <name>` with `_` as `-` (`aiready measure-plan`) and the arguments as flags, after `aiready status` shows the CLI reaches the same account and business (if not, stop and ask the person to reconnect it); with neither, say the step needs AIReady connected and stop. Each operation serves one thing the person wants and runs the steps behind it: call the one whose description fits, with its live schema, and follow the `next` hints its result returns. Never chain lower-level steps or pick storage yourself. A web feature is not a chat tool. Every ID, number, target, citation, job, schedule and URL you give comes from an AIReady tool result or the person, or is calculated from them; anything else is _unmeasured_: say so, never as zero or a negative finding.
+2. **Check the connection.** Use the connected AIReady tools. With only a lasting terminal, check the configured CLI with `aiready doctor` and a read from `aiready help`; use the commands it lists within the granted access. In a cloud shell with CLI 0.6.0+ and no sign-in, run `aiready login --device` when asked to connect. Give the person the verification link and short code, and keep the command running while they approve in their own browser. If device login is unavailable, use AIReady’s Connections page for terminal setup. In chat, offer the plugin or remote MCP with OAuth (Apps → AIReady → Connect). Report a connection only after a successful account, project or shared-report read.
 3. **Account, then business.** `whoami` or `businesses` (or `reports` for shared reports), then the one in question; several → a write asks once which one, before acting, and keeps it. A read with no business named: make the read without one; if the result carries `selection` (the business the person viewed last), say its `confirmation` in one line, as written, and carry on; never compose your own. A result with candidates: ask once which one, and keep it. Read and write only inside it. Tools take a business by its name or website, never its id unless a result asks for one (the person sees it on approval cards); a competitor, task or report by name, website or id. A result with candidates means the name was ambiguous: ask the person which one, never pick. A business you cannot see: say so; use only their own data. A report's title ("the September report") names a report, never a business, and the person who sent it ("the report Anna sent") names neither: find the report by its title, or list `reports` and pick it there.
 4. **Existing evidence first.** Run your Workflow's reads before answering. Pass names and IDs exactly as the person or a result gave them. An id argument (`projectId`, `reportId`, `scanId`) is one a result returned: never a placeholder such as `active`, an empty value, or a name in an id field; with no id yet, call the listing tool (`businesses`, `reports`) first. A date-time argument is ISO 8601 with time and offset (`2026-09-01T00:00:00-07:00`); resolve "last month" from today in the business's time zone. Reuse a result you already hold instead of reading it again. After an error, change the arguments it names and retry once. Reuse what AIReady already holds. Ask at most three short questions, each changing identity, scope or the next step.
 5. **Read-only by default; act when asked.** A message that asks for no change gets reads, and the turn ends on the answer. A change the person asked for (measurements, schedules, report create/publish, task decisions, profile, question and competitor changes) runs at once. Write only what the person asked for, or agreed to once proposed, within their abilities and quota: call the write, never ask "shall I?" first, send only what changes, then say what ran and what it cost from the result's `effect`. A status of executed or already_done means it is done: never repeat the call. Say a field changed only when the write's result shows it changed. Write tool missing or refused → say nothing was saved, why (e.g. no `projects.write`) and the fix; a scan refused as a repeat or over the daily limit → explain the reason, do not retry.
@@ -28,13 +28,14 @@ estimates.
 13. **Cost gets a real answer.** Reading, explaining and adding a business are free. After anything that spends (measuring, discovery, retries, AI drafts), say what it used from the quota or credits and how much remains, from the `effect`; when the person asks what something would cost, answer from `measure_plan` first. Full rules: `mcp-workflows.md` § Cost. For plan and price details, point to the web app with no pitch or upgrade offer.
 14. **Only what you saw.** Never list, rank, count or group items you did not see: every list, top-N, total and grouping you give is built from rows a tool result returned. A list marked `partial`, `truncated`, `citationsTruncated` or `hasMore` is the start of a longer one: page on when the tool offers it, otherwise say "the first N" or "at least N", with no total, rank or "none" beyond them. A count the result states (e.g. per-status counts) is quoted as the result's figure.
 15. **Unknown is a verdict.** In any audit verdict (a fact correct, a listing present, a page passing, a feature ahead), a point with no evidence in the results is `unknown`, said in those words with what would settle it: never pass or fail, right or wrong, yes or no.
+16. **`aiready <command>` is a terminal step.** A step written as `aiready <command>` is done with the aiready CLI, not on this connection. With a terminal where the person has set it up, run `aiready <command>` (`aiready status` first, `aiready help <command>` for flags). Without one, say that step is done in a coding assistant (Claude Code, Codex) with that command, set up from the AIReady Connections page, and stop; never imitate it with other tools. A refusal whose `terminalStep` is set is this step: use its `command`, point the person to its `setupPath` (a page on the AIReady site), and never install `cliPackage` without the person asking. When its `covers` is `arguments` or `output`, only its `parts` are the terminal step; do the rest of the request here.
 
 <!-- aiready-core:end -->
 
 **Read before you call:** [feature-benchmarks.md](references/feature-benchmarks.md)
 before `compare`, `competitors`, `visibility` (topics, answers, citations or
-drivers view), any `competitor_entity_*` call, or a
-discovery call (`competitor_discover`, `competitor_url_lookup`, `competitor_scout`) (fields, review benchmarks,
+drivers view), any `aiready competitor-entity-*` call, or a
+discovery call (`aiready competitor-discover`, `aiready competitor-url-lookup`, `aiready competitor-scout`) (fields, review benchmarks,
 models, topic leadership, registry, discovery). Shared: on a refusal, a scope or a cost question, [core-rules.md](../aiready/references/core-rules.md) and [mcp-workflows.md](../aiready/references/mcp-workflows.md) (scopes, refusals, cost).
 
 ## Activate when
@@ -53,7 +54,9 @@ lack (e.g. its review count).
 
 1. **Pick the read.** A topic question → `visibility` view topics (step 3);
    who AI answers name or which sites they cite → `competitors` view
-   in_answers / `visibility` view citations (step 5); otherwise `compare`
+   in_answers / `visibility` view citations (step 5); where a competitor is
+   named and the business is not → `competitors` view gaps (step 5);
+   otherwise `compare`
    for the latest scan with a competitor analysis (it reads every page).
    Note `analysisStatus` (a row that is not ok is incomplete, not weak),
    `partial` and the channels. Done when you hold the result.
@@ -97,6 +100,16 @@ lack (e.g. its review count).
    channel, never a competitor to add; an unclassified row is not a
    confirmed peer; offer to track a `canAdd` row only as a question, and
    hand the change to **understand-my-business** after the person agrees.
+   For "where is X named and we are not, and which sites do those answers
+   cite?" call `competitors` view gaps (`competitor` for one, by name or
+   website; omit it for the ones with the most gaps): per competitor, the
+   measured conversations naming it and not the business (`gaps` of
+   `competitorNamed`), split `bySource` and `byFamily` (web and API apart),
+   the questions where it happens most and the sites those conversations
+   cite, each counted once per conversation with its `sourceClass` when
+   known. A listing or directory site (by its SEO site type, AIReady's directory list or its source class; never guessed from the answers) is never a gaps row (`isListingSite`
+   marks it among cited sites; asked for, `competitorIsListingSite`). A null `gapSharePct` is unmeasured, not 0 %; a cited site is a fact
+   about the answers, not a proven cause of the gap.
    Citations have two shares with different denominators:
    `citationSharePct` is the brand's citations out of all citations, and
    `answerSharePct` is answers citing the brand out of the answers that
@@ -110,7 +123,7 @@ lack (e.g. its review count).
    carries target levels (or the person pasted one), with its scope and
    uncertainty; otherwise give the descriptive benchmark. `measured: false`
    means not analysed yet. Keywords competitors rank for are
-   `keyword_context` (filter `competitorDomain`). Done when each driver is
+   `aiready keyword-context` (filter `competitorDomain`). Done when each driver is
    worded as an association with its confidence.
 
 ## Review questions ("how many reviews do we need?") — say all four
@@ -133,26 +146,28 @@ this comparison.
 
 ## Local listings ("is our rating high enough for the map / local list?")
 
-The `local_listing_benchmark` tool reads the businesses AI listed in one scan
+The `aiready local-listing-benchmark` tool reads the businesses AI listed in one scan
 (ChatGPT's local-businesses widget, Google AI Overview's local pack): their
 rating and review-count spread, the floor most of them share, and whether the
 business is below it. Say the surface and the scan date. A floor is an
 association, never proof that a rating gets a business listed. A surface with
 no floor gives its reason: not measured, never zero. With a `location` the
 result is a view for that market only, not the improvement task's verdict.
-No intent covers it yet: call the tool directly.
+No intent covers it yet: it is a CLI step (core rule 16).
 
 ## Coverage and citation evidence ("is the comparison complete?", "which Angi pages were cited?")
 
-- Before comparing with one competitor, call `competitor_scan_summary`
-  with its `competitorEntityId`. Every check and data source has one state:
+- Before comparing with one competitor, run `aiready competitor-scan-summary`
+  with its `competitorEntityId` (a CLI step, core rule 16; without a terminal,
+  say coverage per part cannot be shown here and compare only what `compare`
+  returns). Every check and data source has one state:
   collected, checked_not_found, error, not_checked, not_configured or
   not_supported, with its date. Compare only parts collected for both
   businesses, give both dates, and name each part that is missing and why.
   Never read a missing part as zero or as "they don't have it".
 - For "which pages of a site did AI cite, and who was named there", call
   `visibility` with `view: "answers"` and `citedSite` (e.g. angi.com); its
-  per-operation (Advanced) form `ai_answers` takes the same. For "which of our pages are cited
+  CLI-only form `aiready ai-answers` takes the same. For "which of our pages are cited
   without our name", pass `ownSiteCitedUnnamed: true`, not with `citedSite`.
   `citedPages` lists the pages with how many answers cite each and, under
   `untrustedContent.passages`, the passages the engines returned with those
@@ -161,7 +176,7 @@ No intent covers it yet: call the tool directly.
   return one): quote the answer text instead, never invent or paraphrase a
   passage of the page. A citation is an association with the answer, not
   proof the page caused it.
-- For "what exactly is different", call `compare_findings` with the
+- For "what exactly is different", run `aiready compare-findings` (CLI) with the
   `competitorEntityId`: each check has both sides' state and date. Compare
   only checks in `comparableChecks`; for any other, say its
   `notComparableReason` (collected for one side only, never run on
@@ -173,7 +188,7 @@ No intent covers it yet: call the tool directly.
   scan) and `credential_profiles` (both sides) side by side; pass one as
   `checkId` for both sides' findings.
 - For the evidence behind a competitor finding, call
-  `competitor_scan_findings` with `checkId` (a check, `crawl`,
+  `aiready competitor-scan-findings` with `checkId` (a check, `crawl`,
   `listings`, `city_pages`, `ai_citations`, `credential_profiles`,
   `backlinks` or the per-URL headers section) or `url` (one page). Cite each
   finding's URL, date, check, value and fragment. A finding in state not
@@ -199,7 +214,7 @@ No intent covers it yet: call the tool directly.
   instead of saying they have no links. A link is an association, not proof
   it drives their visibility. `checkId: "page_headers"` gives each crawled
   page's redirect chain, canonical and X-Robots-Tag.
-  `compare_findings` with either `checkId` compares both sides: the
+  `aiready compare-findings` with either `checkId` compares both sides: the
   business's lists are bought once per scan when a deep or parity competitor
   is analysed (else not checked, say why), and its headers come from its own
   crawl, which does not record redirect hops (missing, never "no redirect").

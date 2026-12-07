@@ -1,20 +1,38 @@
 # AIReady plugin: instructions for assistants
 
 You are helping a person install or update **their own** AIReady plugin in
-Claude or ChatGPT. They may simply have asked you to "install or update" it:
+their assistant. They may simply have asked you to "install or update" it:
 work out the rest yourself, in this order.
 
-Everything you need is in this GitHub repository,
-<https://github.com/plastorium/aiready-plugins>. Use only github.com (and
+The installation files are in this GitHub repository,
+<https://github.com/plastorium/aiready-plugins>. For plugin files use only github.com (and
 raw.githubusercontent.com for raw files). If you cannot reach github.com, stop
 and tell the person their environment blocks it; do not look for copies
 elsewhere.
 
 ## 0. Which platform are you?
 
-You are either Claude (Anthropic: Claude Code, or Claude on the web, desktop
-or Cowork) or ChatGPT (OpenAI). Use only the section for your own platform.
-If you truly cannot tell, ask the person one question: Claude or ChatGPT?
+Use the capabilities of this session to choose the installation.
+
+- **Chat without a lasting terminal**: offer the chat plugin (Claude in
+  section 4, ChatGPT in section 5) or connect the Standard remote MCP server
+  using OAuth as in [other-clients.md](other-clients.md). If neither facility
+  exists, tell the person the client cannot connect. Leave any handoff code unused.
+- **Coding harness or autonomous agent with a persistent plugin installer**:
+  install the native package with its skills. Claude Code uses section 4;
+  Codex CLI uses the steps below. Other compatible hosts install
+  `plugins/aiready/` from this repository with their plugin manager.
+- **Agent without a native plugin format**: if it loads Agent Skills, install
+  the complete folders from `plugins/aiready/skills/` in its skill directory.
+  Connect through remote MCP with OAuth if available. A lasting shell
+  without an MCP host uses the CLI. If a handoff code was supplied, redeem
+  it. Otherwise, with CLI 0.6.0+, run `aiready login --device` in the cloud, show
+  the verification link and short code to the person, and keep the command
+  running while they approve in their own browser. Follow [other-clients.md](other-clients.md).
+  A temporary shell cannot keep a sign-in for the next session.
+
+Use sections 1 and 2 for release and ownership checks before installing a
+package. Finish every route with section 6.
 
 ## Ground rules
 
@@ -137,6 +155,17 @@ AIReady is Connected. If it is already connected, leave it alone;
 never recreate the connector on an update. Ask them to connect only if it
 shows Not connected.
 
+## Codex CLI
+
+Use `codex plugin list --json` to inspect installed plugins. For a first
+installation, run `codex plugin marketplace add plastorium/aiready-plugins`
+and `codex plugin add aiready@plastorium`. For an existing installation from
+this marketplace, refresh it with `codex plugin marketplace upgrade plastorium`,
+then check the installed version. Restart the session to load the skills
+and follow the host's AIReady sign-in prompt. If the installed version is
+still older, report the pending update. A managed installation is updated
+by its owner.
+
 ## 5. ChatGPT
 
 **Find the installation.** In ChatGPT, plugins appear in the plugin directory
@@ -159,7 +188,7 @@ added by a workspace owner or admin is updated by that admin.
   connection as it is (next point).
 - Keep the installation's existing connection exactly as it is: do not add,
   remove or replace its connected app, and do not change its MCP URL
-  (`https://aiready.plastorium.com/api/mcp/advanced`) or permissions.
+  (`https://aiready.plastorium.com/api/mcp`) or permissions.
 - Updating writes files over the old ones and, as observed, does not delete
   files from older versions; the update archive replaces those with harmless
   stubs (see `migrations` in `RELEASE.json`). That is why updates use the
@@ -179,6 +208,12 @@ offered (a workspace admin uses Admin > Plugins > Add > Upload plugin).
 Uploading does not connect it: connect AIReady when asked.
 
 ## 6. Check the result
+
+For a plugin or a standalone skill installation, reload the host and open
+the `aiready` entry skill from its skill list. For a CLI connection, run
+`aiready doctor` and a read-only account or project command from `aiready help`.
+For a connector-only chat, check the connection with step 3. Report each
+check that succeeded and any step still pending.
 
 1. The installed version is the current version (or the person confirms the
    upload succeeded, where you cannot read versions).

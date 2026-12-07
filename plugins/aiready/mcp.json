@@ -3,9 +3,9 @@
   "mcpServers": {
     "aiready": {
       "type": "streamable-http",
-      "url": "https://aiready.plastorium.com/api/mcp/advanced",
+      "url": "https://aiready.plastorium.com/api/mcp",
       "headers": {
-        "x-aiready-plugin-version": "0.24.0"
+        "x-aiready-plugin-version": "0.25.0"
       }
     }
   }

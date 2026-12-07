@@ -13,8 +13,8 @@ and the web app share one account, businesses, reports and tasks.
 
 ## Core rules (shared by every AIReady skill)
 
-1. **Tools are the truth.** Each tool serves one thing the person wants and runs the steps behind it: call the one whose description fits, with its live schema, and follow the `next` hints its result returns. Never chain lower-level steps or pick storage yourself. A web feature is not a chat tool. Every ID, number, target, citation, job, schedule and URL you give comes from an AIReady tool result or the person, or is calculated from them; anything else is _unmeasured_: say so, never as zero or a negative finding.
-2. **No AIReady tools = not connected.** Without `whoami` and `businesses` (a business id already known from an earlier result in this conversation needs no `businesses` call, so it counts as connected), say AIReady is not connected and give the steps: the chat app's settings → Apps → AIReady → Connect, sign in, approve. The connection is what is missing; answer from AIReady only.
+1. **Operations are the truth.** A step that names an operation (`visibility`, `measure_plan`) calls the connected AIReady tool of that name; when no connected AIReady tool has that name but the aiready CLI is set up in a terminal, it runs the `aiready` form the skill or its reference gives for that step (`prompts_restore` on a disabled question is `aiready prompts-enable`), else `aiready <name>` with `_` as `-` (`aiready measure-plan`) and the arguments as flags, after `aiready status` shows the CLI reaches the same account and business (if not, stop and ask the person to reconnect it); with neither, say the step needs AIReady connected and stop. Each operation serves one thing the person wants and runs the steps behind it: call the one whose description fits, with its live schema, and follow the `next` hints its result returns. Never chain lower-level steps or pick storage yourself. A web feature is not a chat tool. Every ID, number, target, citation, job, schedule and URL you give comes from an AIReady tool result or the person, or is calculated from them; anything else is _unmeasured_: say so, never as zero or a negative finding.
+2. **Check the connection.** Use the connected AIReady tools. With only a lasting terminal, check the configured CLI with `aiready doctor` and a read from `aiready help`; use the commands it lists within the granted access. In a cloud shell with CLI 0.6.0+ and no sign-in, run `aiready login --device` when asked to connect. Give the person the verification link and short code, and keep the command running while they approve in their own browser. If device login is unavailable, use AIReady’s Connections page for terminal setup. In chat, offer the plugin or remote MCP with OAuth (Apps → AIReady → Connect). Report a connection only after a successful account, project or shared-report read.
 3. **Account, then business.** `whoami` or `businesses` (or `reports` for shared reports), then the one in question; several → a write asks once which one, before acting, and keeps it. A read with no business named: make the read without one; if the result carries `selection` (the business the person viewed last), say its `confirmation` in one line, as written, and carry on; never compose your own. A result with candidates: ask once which one, and keep it. Read and write only inside it. Tools take a business by its name or website, never its id unless a result asks for one (the person sees it on approval cards); a competitor, task or report by name, website or id. A result with candidates means the name was ambiguous: ask the person which one, never pick. A business you cannot see: say so; use only their own data. A report's title ("the September report") names a report, never a business, and the person who sent it ("the report Anna sent") names neither: find the report by its title, or list `reports` and pick it there.
 4. **Existing evidence first.** Run your Workflow's reads before answering. Pass names and IDs exactly as the person or a result gave them. An id argument (`projectId`, `reportId`, `scanId`) is one a result returned: never a placeholder such as `active`, an empty value, or a name in an id field; with no id yet, call the listing tool (`businesses`, `reports`) first. A date-time argument is ISO 8601 with time and offset (`2026-09-01T00:00:00-07:00`); resolve "last month" from today in the business's time zone. Reuse a result you already hold instead of reading it again. After an error, change the arguments it names and retry once. Reuse what AIReady already holds. Ask at most three short questions, each changing identity, scope or the next step.
 5. **Read-only by default; act when asked.** A message that asks for no change gets reads, and the turn ends on the answer. A change the person asked for (measurements, schedules, report create/publish, task decisions, profile, question and competitor changes) runs at once. Write only what the person asked for, or agreed to once proposed, within their abilities and quota: call the write, never ask "shall I?" first, send only what changes, then say what ran and what it cost from the result's `effect`. A status of executed or already_done means it is done: never repeat the call. Say a field changed only when the write's result shows it changed. Write tool missing or refused → say nothing was saved, why (e.g. no `projects.write`) and the fix; a scan refused as a repeat or over the daily limit → explain the reason, do not retry.
@@ -28,6 +28,7 @@ and the web app share one account, businesses, reports and tasks.
 13. **Cost gets a real answer.** Reading, explaining and adding a business are free. After anything that spends (measuring, discovery, retries, AI drafts), say what it used from the quota or credits and how much remains, from the `effect`; when the person asks what something would cost, answer from `measure_plan` first. Full rules: `mcp-workflows.md` § Cost. For plan and price details, point to the web app with no pitch or upgrade offer.
 14. **Only what you saw.** Never list, rank, count or group items you did not see: every list, top-N, total and grouping you give is built from rows a tool result returned. A list marked `partial`, `truncated`, `citationsTruncated` or `hasMore` is the start of a longer one: page on when the tool offers it, otherwise say "the first N" or "at least N", with no total, rank or "none" beyond them. A count the result states (e.g. per-status counts) is quoted as the result's figure.
 15. **Unknown is a verdict.** In any audit verdict (a fact correct, a listing present, a page passing, a feature ahead), a point with no evidence in the results is `unknown`, said in those words with what would settle it: never pass or fail, right or wrong, yes or no.
+16. **`aiready <command>` is a terminal step.** A step written as `aiready <command>` is done with the aiready CLI, not on this connection. With a terminal where the person has set it up, run `aiready <command>` (`aiready status` first, `aiready help <command>` for flags). Without one, say that step is done in a coding assistant (Claude Code, Codex) with that command, set up from the AIReady Connections page, and stop; never imitate it with other tools. A refusal whose `terminalStep` is set is this step: use its `command`, point the person to its `setupPath` (a page on the AIReady site), and never install `cliPackage` without the person asking. When its `covers` is `arguments` or `output`, only its `parts` are the terminal step; do the rest of the request here.
 
 <!-- aiready-core:end -->
 
@@ -47,7 +48,7 @@ skill and tools).
 
 This skill owns the loop; the focused skills follow it.
 
-1. **Account.** No AIReady tool listed → core rule 2, then stop. Call
+1. **Account.** Check the connection using core rule 2. Once connected, call
    `businesses` (or `reports` for a report-only grant). A missing-scope
    refusal on one leaves the connection working; try the other.
 2. **Business.** One → use it. Several → a read with no business named: make the read without one, and say its `selection` confirmation if it has one (the business last viewed); otherwise ask once which one (name them). Writes always ask.
@@ -111,8 +112,7 @@ Answer in this order, in about ten lines:
    Gemini…) mention the business when people ask for what it offers (for a
    studio: "yoga classes near me"), where it stands against competitors and
    what to improve next, then re-measures.
-2. **Connected?** No `whoami` or `businesses` tool → core rule 2, suggest
-   what to ask once connected, and stop.
+2. **Connected?** Follow core rule 2. If setup is pending, give the next connection step and stop.
 3. **Where they are.** Call `whoami` and `reports` (no arguments); one
    refused leaves the other usable. Name the business and its state, the
    report they were sent, or that no business shows yet (unselected ones are
@@ -154,13 +154,17 @@ Answer in this order, in about ten lines:
 | The person wants to… | Skill |
 | --- | --- |
 | know which account or businesses this chat can see ("which projects can you see?") | **aiready** (below) |
-| set up or find their business, check or correct what AIReady knows about it, track or drop topics, decide which competitors are tracked ("that's not my competitor", "which of these competitors should we track?") | **understand-my-business** |
+| understand what customers praise, complain about or suggest in their niche ("what are buyers asking for?"), set up or find their business, check or correct what AIReady knows about it, track or drop topics, decide which competitors are tracked ("that's not my competitor", "which of these competitors should we track?") | **understand-my-business** |
 | know how visible and accurate they are in AI answers now, overall or per engine/location | **review-my-performance** |
 | compare with competitors (topics, reviews, ratings, authority, benchmarks, "how many do I need"), find more competitors or look into the candidates AIReady found, merge or rename a listed competitor | **compare-competitors** |
 | decide what to do, see or update recommendations and tasks, mark work finished ("we finished X"), check whether it is done or confirmed | **plan-improvements** |
 | see what changed over a period, measured change after completed work, competitor changes, recurring reviews or a report every month (not a scan schedule), shared reports, make or share a report | **report-changes** |
 | add, reword, approve, reject, switch off, bring back or delete a question AI is asked in each scan | **run-a-scan** |
 | start, retry, check ("is the scan done?", "anything useful yet?") or schedule a measurement, or widen one to more competitors and topics | **run-a-scan** |
+| ship accepted plan work in their own repository from a terminal ("implement the schema fix in our repo") | **ship-a-task** |
+| check whether shipped work is live, verified or changed anything ("did the fix work?") | **verify-shipped-work** |
+| load a folder of their documents, list every fact held, or settle conflicting facts from a terminal | **feed-the-knowledge-layer** |
+| feed AIReady results into their own CI, issue tracker or dashboards | **automate-monitoring** |
 
 Pick one owner. A request that spans two ("where do we stand and what should
 we fix first?") is answered by the first skill, which hands off for the
@@ -168,6 +172,16 @@ second part with the evidence already loaded, so the next skill reuses that
 data and those answers.
 
 ## Connection and access questions
+
+When asked to connect the CLI, reuse an active CLI sign-in. In a host with a
+terminal, CLI 0.7.0 or later, and the `cli_connect` tool, start
+`aiready login --mcp` for the chosen
+business and keep the command running. Add `write`, `scan` or `write-and-scan`
+after `--mcp` only for permissions needed for the requested work. Send the
+CLI's short code and the chosen business to `cli_connect`. Give the person its
+`confirmUrl` to approve in their own browser. Check the CLI access after it
+finishes. With only a terminal or an older CLI that supports device sign-in,
+use `aiready login --device`.
 
 "Which account is this?", "why can't I see project X?", "why was that
 refused?": answer from `whoami` (granted abilities, the businesses this
