@@ -4,13 +4,25 @@
   "rules": [],
   "fingerprints": [
     {
-      "hash": "sha256:aebead111a404fc963391ede0f6487dbd8bbb30638bf9e90c0b0a7b62627cfb5",
+      "hash": "sha256:7b9598c1ef4c0be9e61f3efe718b1265ccba3fbadb8ed0105a278528965f439a",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     },
     {
-      "hash": "sha256:89c02d2377577bc7499c5636feecee114c306ae1d6799c1245205e21dea5420a",
+      "hash": "sha256:b05172975dacadb45b7938f83a57ba76072c789398b84b206457760a2bd7cea7",
+      "rule_id": "AE1",
+      "file": "SKILL.md",
+      "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
+    },
+    {
+      "hash": "sha256:8b4eab1dea365c6aad373c3773e7d40d5ea0ecbc310e225639c2d3a7b5796df6",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
+    },
+    {
+      "hash": "sha256:503dcbcfecf4039a1ae0c29903f08fda7eb4cb8c194f50656602f109ef3222b6",
       "rule_id": "AE1",
       "file": "SKILL.md",
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."

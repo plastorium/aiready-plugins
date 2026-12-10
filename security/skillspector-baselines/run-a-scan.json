@@ -20,6 +20,24 @@
       "rule_id": "EA2",
       "file": "references/scans-schedules-prompts.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
+    },
+    {
+      "hash": "sha256:7f22eb91bcf15234bbdc087192c8dee225f22cdeda5e7bcd501559d8de774c58",
+      "rule_id": "EA2",
+      "file": "references/scans-schedules-prompts.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
+    },
+    {
+      "hash": "sha256:7508dc805628affb35fc8c8bffbe455205fd57285bf7f3e865f7c1c67ab23b91",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
+    },
+    {
+      "hash": "sha256:ae7296fc21fe694b1c7522189c4f4f22708d83eb36d1479cf35366c338d6c390",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     }
   ]
 }

@@ -1,3 +1,5 @@
+<!-- aiready-local:reference -->
+
 # Skill scripts
 
 Two helpers under `scripts/`. How to run one, and what to do when it cannot
@@ -13,8 +15,8 @@ there is no need to read their source.
   `last_month | this_month | last_week | last_7_days | last_30_days | last_quarter`.
   The zone is the business's, not the server's or UTC.
 - **Output** `current` and `previous` (`from`, `to`: inclusive YYYY-MM-DD),
-  `label` (e.g. "August 2026 vs July 2026"), and `compare`: the same ranges as
-  date-times with the zone's offset, `to` exclusive. Pass `compare` unchanged
+  `label` (e.g. "August 2026 vs July 2026"), and the compare argument: the same ranges as
+  date-times with the zone's offset, `to` exclusive. Pass the comparison ranges unchanged
   to `visibility` view history; say `label` back for correction.
 - **Meaning** last month = the previous full calendar month vs the one before;
   this month = month to date vs the same number of days of last month; last

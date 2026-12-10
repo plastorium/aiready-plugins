@@ -14,6 +14,12 @@
       "rule_id": "RA2",
       "file": "references/plans-and-tasks.md",
       "reason": "Saves only the person's own preferences and tasks, and only when the person asks AIReady to remember or track something; nothing is persisted on the assistant's own initiative."
+    },
+    {
+      "hash": "sha256:782d1f06fb68c8a62c17b80a2bd80a7c0cd6fef802a6cae720e5b101b82a7fec",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     }
   ]
 }

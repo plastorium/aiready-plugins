@@ -79,7 +79,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
-          claude plugin validate plugins/aiready --profile directory | tee reports/claude-directory.txt
+          claude plugin validate plugins/aiready-claude --profile directory --strict | tee reports/claude-directory.txt
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ !cancelled() }}

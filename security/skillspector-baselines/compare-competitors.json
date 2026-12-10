@@ -4,7 +4,13 @@
   "rules": [],
   "fingerprints": [
     {
-      "hash": "sha256:36477ba42111cb302e58f6acb9016f112ead7402eab1ddba7dbfc95e8b3e40cc",
+      "hash": "sha256:1419b76da3917542a22a6875827bbcd9338a54c5f69ed8fab6f94fc0d35966e5",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
+    },
+    {
+      "hash": "sha256:6546eba15a1d14e948c93345a586a5f5eee62ec358a2f4af8f2cbd4a5051204a",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."

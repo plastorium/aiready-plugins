@@ -1,3 +1,5 @@
+<!-- aiready-local:reference -->
+
 # Skill scripts
 
 How to run a skill script, and what to do when it cannot run:

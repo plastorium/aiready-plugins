@@ -1,0 +1,19 @@
+{
+  "name": "aiready",
+  "displayName": "AIReady",
+  "version": "0.26.1",
+  "description": "Scan your website and measure how visible your business is in AI answers. Add business context, choose improvements, and track progress in AIReady.",
+  "author": {
+    "name": "Plastorium"
+  },
+  "homepage": "https://aiready.plastorium.com/about",
+  "privacyPolicyUrl": "https://aiready.plastorium.com/privacy",
+  "license": "MIT",
+  "repository": "https://github.com/plastorium/aiready-plugins",
+  "mcpServers": {
+    "aiready": {
+      "type": "http",
+      "url": "https://aiready.plastorium.com/api/mcp/v1"
+    }
+  }
+}

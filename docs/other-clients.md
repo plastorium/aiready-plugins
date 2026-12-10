@@ -4,9 +4,9 @@ Any client that supports **remote MCP servers over Streamable HTTP with
 OAuth** can use AIReady. The plugin adds skills that make answers better; the
 connection alone gives the client the tools.
 
-| Server  | URL                                      | What it is                     |
-| ------- | ---------------------------------------- | ------------------------------ |
-| AIReady | `https://aiready.plastorium.com/api/mcp` | the chat tools, one connection |
+| Server  | URL                                         | What it is                     |
+| ------- | ------------------------------------------- | ------------------------------ |
+| AIReady | `https://aiready.plastorium.com/api/mcp/v1` | the chat tools, one connection |
 
 Connect this one server; the plugin connects the same one. Setup and bulk work run with the aiready CLI in a coding assistant.
 
@@ -18,7 +18,7 @@ check your client's MCP documentation for "remote" or "HTTP" servers.
 ## Claude Code (without the plugin)
 
 ```bash
-claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp
+claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp/v1
 ```
 
 ## Cursor, Windsurf and clients using `mcpServers`
@@ -26,7 +26,7 @@ claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp
 ```json
 {
   "mcpServers": {
-    "aiready": { "url": "https://aiready.plastorium.com/api/mcp" }
+    "aiready": { "url": "https://aiready.plastorium.com/api/mcp/v1" }
   }
 }
 ```
@@ -38,7 +38,7 @@ claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp
   "servers": {
     "aiready": {
       "type": "http",
-      "url": "https://aiready.plastorium.com/api/mcp"
+      "url": "https://aiready.plastorium.com/api/mcp/v1"
     }
   }
 }
@@ -49,7 +49,7 @@ claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp
 ```json
 {
   "mcpServers": {
-    "aiready": { "httpUrl": "https://aiready.plastorium.com/api/mcp" }
+    "aiready": { "httpUrl": "https://aiready.plastorium.com/api/mcp/v1" }
   }
 }
 ```
@@ -68,7 +68,7 @@ An agent that runs commands but cannot register an MCP server (a chat agent
 with its own lasting shell, a script, a scheduled job) connects with the
 `aiready` command line (npm package `@plastorium/aiready`, Node.js 22.19+). The
 person creates a handoff code at <https://aiready.plastorium.com/connections>
-("Connect your AI agent"); the agent follows the instructions that come with
+("Connect Codex or Claude Code"); the agent follows the instructions that come with
 it. With CLI 0.6.0+ and a server that supports device sign-in, the agent can
 also run `npx @plastorium/aiready login --device` and give the person the
 printed link and short code. Keep the process running while the person

@@ -9,12 +9,12 @@
     {
       "name": "aiready",
       "source": "./plugins/aiready",
-      "version": "0.25.0",
-      "description": "Understand your business's competitive position, AI visibility, online presence and reputation in AIReady, then choose improvements and measure progress.",
+      "version": "0.26.1",
+      "description": "Scan your website and measure how visible your business is in AI answers. Add business context, choose improvements, and track progress in AIReady.",
       "author": {
         "name": "Plastorium"
       },
-      "homepage": "https://aiready.plastorium.com/",
+      "homepage": "https://aiready.plastorium.com/about",
       "license": "MIT",
       "category": "productivity"
     }

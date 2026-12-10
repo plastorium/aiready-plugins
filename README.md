@@ -35,7 +35,7 @@ claude plugin marketplace add plastorium/aiready-plugins
 claude plugin install aiready@plastorium
 ```
 
-Every install connects the same AIReady server (`/api/mcp`). Setup and bulk
+These archives connect to AIReady Standard v1 (`/api/mcp/v1`). Setup and bulk
 work (prompt studies, webhooks, report authoring and similar) run with the
 aiready CLI in a coding assistant; the skills name the command.
 
@@ -73,6 +73,10 @@ Cursor, VS Code, Windsurf, Gemini CLI and other clients that support remote MCP
 servers with OAuth can connect without the plugin; see
 [docs/other-clients.md](docs/other-clients.md). Clients that read Agent Skills
 (`SKILL.md` folders) can also load `plugins/aiready/skills/`.
+
+## Claude directory submission
+
+Submit `plugins/aiready-claude` from this repository in the [Anthropic Developer Portal](https://claude.ai/directory/manage). The folder contains the Community-compatible Claude skills, a remote MCP server declaration, and the listing icon.
 
 ## What is here
 

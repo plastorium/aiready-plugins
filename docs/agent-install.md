@@ -149,11 +149,12 @@ Unless your environment really has one, you guide:
 5. Ask them to confirm one thing: the upload finished and AIReady's skills
    show when they type `/`.
 
-**Connector.** The plugin and the AIReady connection are separate. Installing
-does not sign the person in; the plugin's **Connectors** tab shows whether
-AIReady is Connected. If it is already connected, leave it alone;
-never recreate the connector on an update. Ask them to connect only if it
-shows Not connected.
+**Connector.** Check the updated plugin's **Connectors** tab. If it has an
+active Standard v1 connection, keep it and never recreate the connector.
+If it shows **Not connected**, or the connection still uses
+`https://aiready.plastorium.com/api/mcp`, connect
+`https://aiready.plastorium.com/api/mcp/v1` and approve access once. Keep legacy
+connections that other installed clients still use.
 
 ## Codex CLI
 
@@ -184,11 +185,11 @@ added by a workspace owner or admin is updated by that admin.
 - If the tool takes the current release id (optimistic concurrency), read it
   first and pass it; if it no longer matches, stop and re-read instead of
   overriding.
-- The update archive has no app binding of its own. Keep the installation's
-  connection as it is (next point).
-- Keep the installation's existing connection exactly as it is: do not add,
-  remove or replace its connected app, and do not change its MCP URL
-  (`https://aiready.plastorium.com/api/mcp`) or permissions.
+- The updated archive has no app binding of its own and uses
+  `https://aiready.plastorium.com/api/mcp/v1`.
+  If the existing installation is on `/api/mcp`, connect the v1 address
+  and have the person approve their projects again. Leave other legacy
+  installations on their existing connections.
 - Updating writes files over the old ones and, as observed, does not delete
   files from older versions; the update archive replaces those with harmless
   stubs (see `migrations` in `RELEASE.json`). That is why updates use the
@@ -200,7 +201,8 @@ and these steps:
 1. Download the ZIP. Do not unzip it.
 2. In ChatGPT on the web, open the AIReady plugin's page and choose
    **Upload new version**. Upload the ZIP.
-3. If ChatGPT asks to connect AIReady, sign in and approve the projects.
+3. If you are moving from `/api/mcp`, connect Standard v1 and approve your
+   projects. For an existing v1 connection, sign in again when ChatGPT prompts.
 
 **First install (manual).** Give the link to `aiready-chatgpt.zip`.
 In ChatGPT on the web, upload the plugin ZIP where the upload option is

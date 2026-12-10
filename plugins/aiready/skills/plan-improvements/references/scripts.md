@@ -1,3 +1,5 @@
+<!-- aiready-local:reference -->
+
 # Plan export script
 
 How to run a skill script, and what to do when it cannot run:

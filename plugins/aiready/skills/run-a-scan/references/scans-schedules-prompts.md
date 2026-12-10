@@ -16,11 +16,13 @@ Detail for the `run-a-scan` skill (and any skill about to measure, schedule or c
 
 ## Questions
 
+For a repeat on the same AI panel, check the current approved question texts against the last scan's questions if the person asks for an exact match. Use `measure` with `scope: "ai_visibility"` and `approvedQuestionsOnly: true` when the tool lists that option. It leaves drafts pending and stops if there is no runnable approved question. On the CLI, use `aiready measure --scope ai_visibility --approved-questions-only` with the business if needed.
+
 AI visibility needs questions to ask. When `measure_plan` or `measure` says there are none to ask (no question saved or waiting for approval):
 
 1. Fix the profile first if it is wrong (`business_correct`).
 2. If the profile has customer voice (questions, pain points, objections, terms), applying it turns them into questions: correct or add it with `business_correct` (it saves at once and says what later scans will ask).
-3. Otherwise write questions yourself from the profile (brand-direct, service/niche and situational buyer questions in the business's languages and market), show them, add the ones the person agrees to with `prompts_add` (it reports the questions and the cost per scan), and only then measure. Never send the person to web settings for this.
+3. Draft from confirmed facts with `prompts` view `draft` when offered. If the result needs the main offering, ask that one question. Where drafting is unavailable, use the stated profile in the business's languages and market. Show drafts, add the ones the person agrees to with `prompts_add` (it reports the questions and cost per scan), then measure.
 
 ## Rechecking after a fix
 
@@ -50,6 +52,7 @@ A **measurement schedule** is when AIReady measures again on its own; every run 
 - Convert local time to UTC for the relevant date and warn that a fixed UTC slot drifts with daylight saving.
 - A weekly or monthly ask: chat sets daily slots only, and report delivery is not in chat yet (the product plans a monthly cycle). Say so, keep the schedule as it is, and offer a measurement or a review on demand. Daily slots replace an existing weekly or monthly cycle (running or paused) and run far more often, so they cost more; the result names the cycle it replaced — repeat that, with its per-run and per-30-day cost.
 - Markets (`locations_update`; a question asks across a set once `prompts_add` / `prompts_edit` give it `locationSetIds`, and across a measurement market once they give it `marketIds`) and engines and iterations (`aiready measurement-settings-update`) are managed with those tools.
+- `marketIds` replaces the question's market list. Start from the question's current `marketIds` (from `prompts`) and market ids from `locations` `markets`: to add, send the current ids plus the named ones; to remove, the current ids minus the named ones (an empty list removes them all); to replace, only the named ones. Never send a market with `mirroredFromSet` (that place is a set, `locationSetIds`) and never one to keep the business's own city, which every question already asks. Report the conversations per scan before → after from the result.
 
 ## Prompts (the questions scans ask)
 

@@ -1,3 +1,5 @@
+<!-- aiready-local:reference -->
+
 # Skill scripts
 
 Some skills ship small Node.js helpers under `scripts/`. Every one has the
