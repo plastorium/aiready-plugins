@@ -1,7 +1,7 @@
 {
-  "name": "aiready",
+  "name": "plastorium-aiready",
   "displayName": "AIReady",
-  "version": "0.26.1",
+  "version": "0.26.2",
   "description": "Scan your website and measure how visible your business is in AI answers. Add business context, choose improvements, and track progress in AIReady.",
   "author": {
     "name": "Plastorium"

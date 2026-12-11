@@ -20,7 +20,24 @@ Reading the facts: `business_facts` lists them. A disagreement is decided here w
 
 - `business_facts_resolve` decides a conflict shown by `business_facts`: `keep: "mine"` keeps the value the person stated; `keep: "found"` with a `source` (a found sourceId from the same answer) adopts that value; `keep: "retract"` withdraws the value the person stated (no source needed). Each runs at once on the person's word; when the found value differs from the stated one, the result shows both values: say which replaced which. Nothing is deleted; both values stay as evidence.
 - `business_facts` may also list `identityDecisions`: licence-registry records whose name matches the business but whose evidence (each signal with its weight, a `score`, 3 links) neither links nor rejects them. None is the business's record yet. Show the person the record (registry, licence number, name, address, phone, `verifyUrl`) and its evidence, and ask whether it is theirs. On their answer, call `business_facts_resolve` with `identity` (the `identityId`) and `keep: "found"` (it is theirs) or `keep: "mine"` (it is not); no `fact` or `source`. The decision is kept: later registry reads never change it.
-- `business_material_add` keeps a document the person gives you: pasted text or facts with a source label. When the schema offers them, send file text with its filename or the public document URL as content. A source URL accompanying pasted text is provenance. It runs at once when the person gives it, and for text it runs one paid AI extraction; say so after, with the cost. What it finds comes back as candidates that change no fact. Read the candidates with the person, then decide them in one `business_material_decide` call: `decisions` is a list (1 to 20) of `{ candidateId, decision }`, where `decision` is `confirm` or `reject`. The batch runs at once and is all-or-none: a candidate that is not pending, named twice, or whose confirm disagrees with a stated value refuses the whole batch and changes nothing. A conflict goes to `business_facts_resolve`. If a confirmed write fails part-way, the answer says how many were written; the failed one and the rest stay pending, and you can send those again. For a host that cannot read a binary attachment, ask for the extracted text.
+- `business_material_add` accepts pasted text, uploaded file text, a public
+  document URL, or structured facts the person gave (`{ topic, name, value }`).
+  Give source details. A URL accompanying pasted text is stored as provenance.
+- Any submission with text returns a proposal to store one document and run
+  one paid AI extraction. Show both the storage and the cost from the proposal,
+  then end the turn. After explicit agreement in a later message, call again
+  with only its `confirmToken`. If they decline, use `proposal_withdraw` (core
+  rule 12). Structured facts alone are stored at once with no paid extraction.
+  Check the result for `stored: true`. Report the saved document, the returned
+  candidates and any extraction warning. The candidates are pending review.
+- After the person reviews the candidates and responds with their decisions,
+  call `business_material_decide` with the saved document reference and 1 to 20
+  `decisions`, each with a `candidateId` and `decision` of `confirm` or
+  `reject`. A duplicate, a candidate that is no longer pending, or a confirm
+  that disagrees with a stated value refuses the whole batch. A conflict goes
+  to `business_facts_resolve`. If a write fails part-way, the answer says how
+  many were written. The failed one and the rest stay pending, and you can send
+  those again.
 
 ### Changing a fact's text
 
@@ -50,7 +67,10 @@ Other changes:
 ## Customer voice
 
 - Customer questions, pain points, objections and customer terms are the `customerVoice` section of `business_correct`'s `profile` (see Business profile above).
-- Call notes, FAQs, reviews or a price list the person pastes as text: `business_material_add` keeps it as material (runs at once; one paid AI extraction; see Facts and discrepancies). Its candidates are decided with `business_material_decide`.
+- For pasted call notes, FAQs, reviews or a price list, use
+  `business_material_add`. Show the cost of one paid AI extraction and wait
+  for agreement before storing the text. See Facts and discrepancies for
+  confirmation and candidate review.
 - `aiready knowledge-document-add` takes the same kind of text as a document (up to 50,000 characters, one paid AI extraction; runs at once, say the cost after). Document-derived candidates are internal under AIReady's exposure policy, so chat does not list them: tell the person how many were found and that they review them in the Knowledge tab (`openInAdvanced`).
 - To make customer questions part of every scan, put them in `customerVoice` and apply the profile instead.
 - The optional customer-voice question in the flow (SKILL.md step 6) goes here too: the answers are `customerQuestions`, sent as one `business_correct` change only after the person's yes (that call can save at once, as the tool does not wait for the person). Applying the profile turns each one into a prompt with `generated: false`, so it stays the person's own statement and is never shown as observed customer voice.

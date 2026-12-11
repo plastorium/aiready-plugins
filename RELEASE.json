@@ -1,7 +1,7 @@
 {
-  "version": "0.26.1",
+  "version": "0.26.2",
   "releaseNotes": [
-    "Use the connector to update business locality, check coverage for selected competitors, and verify a proposed change against its published page. Add material about your business and review the facts AIReady found. Use confirmed facts to draft questions for your next AI visibility scan. Keep those drafts pending while you repeat a scan on approved questions. AIReady has submission packages for the ChatGPT and Claude directories. The Claude directory package uses instructions for its checks and connects to AIReady through OAuth. AIReady sends shorter tool definitions to chat clients. Available actions and approval steps stay the same. AIReady uses a signed-in CLI when a terminal is available. You can pair a CLI running on another computer by sharing its short code in your connected chat."
+    "AIReady explains what a measurement will cost and when it needs your approval. It also asks before paid extraction from text you share. The Claude Community package uses the Plastorium plugin ID and displays the name AIReady. AIReady updates for the existing OpenAI listing keep its original MCP connection URL. Confirm topic assignments in chat. When a prompt edit needs web approval, the CLI can wait for AIReady to report the outcome."
   ],
   "permissionChanges": [],
   "migrations": [

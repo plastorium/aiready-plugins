@@ -36,7 +36,8 @@ interview.
 before `business_add`, `business_correct`, `business_locality_update` or `topics_tracking`, and before
 tracking or declining a competitor or calling a topic-map command (`aiready manual-topic-*`, `aiready topic-suggestion*`, `aiready topic-group*`, `aiready topic-placement`, `aiready prompt-mapping-*`);
 [facts-profile-listings.md](references/facts-profile-listings.md) before a
-profile correction or any `aiready knowledge-*` or `aiready listing-*` call;
+profile correction, a `business_material_add` or `business_material_decide` call,
+or any `aiready knowledge-*` or `aiready listing-*` call;
 [business-types.md](references/business-types.md) before proposing profile
 values; [journeys-and-states.md](../aiready/references/journeys-and-states.md)
 for business state and entries A–E. Shared: on a refusal, a scope or a cost question, [core-rules.md](../aiready/references/core-rules.md) and [mcp-workflows.md](../aiready/references/mcp-workflows.md) (scopes, refusals, cost).
@@ -137,13 +138,16 @@ proposal's `confirmToken`.
    discrepancies is `business_facts`, and a disagreement is
    decided here with `business_facts_resolve`. The person's own material (a
    price list, a review export, call notes) is kept with `business_material_add`:
-   paste text with its source, send uploaded file text with its name, or send
-   a public document URL when the live schema offers it. It runs at once, and
-   for text it runs one paid AI extraction: say so after. Its candidates change nothing until
-   the person confirms them: decide them in one `business_material_decide` call
-   (`decisions`, a batch, sent as the person decided). For a buyer-question
-   draft, use `prompts` with view `draft` when it is offered. Show the draft
-   for review. If the result asks what the business offers, ask that one question.
+   send pasted text, uploaded file text, a public document URL, or structured
+   facts they gave, with source details. Text needs one paid AI extraction. Show the
+   proposed storage and cost, then wait for the person to agree in a later
+   message before calling again with the `confirmToken` (core rule 12).
+   Structured facts alone are stored at once with no extraction. In either
+   case, check the result for `stored: true` and show the returned candidates.
+   On the person's decisions in a later message, use `business_material_decide`
+   with the saved document reference and a batch of `decisions`.
+   For a buyer-question draft, use the prompts view draft when it is offered.
+   Show the draft for review and ask about what the business offers if prompted.
    A fact's text is
    changed with a fact-edit change in `business_correct` (the person's statement,
    locked, found values kept beside it), saved at once in the same list as any other change. Keeping or adopting a
