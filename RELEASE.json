@@ -1,7 +1,7 @@
 {
-  "version": "0.27.0",
+  "version": "0.27.1",
   "releaseNotes": [
-    "You can ask the assistant to turn a finding into an AIReady task; it shows the task card first and adds it only when you confirm."
+    "The Claude Community listing uses the name Plastorium AI Visibility. The plugin README links to the privacy policy. The Claude Community listing includes the AIReady privacy policy URL in its manifest."
   ],
   "permissionChanges": [],
   "migrations": [
