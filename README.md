@@ -78,7 +78,7 @@ servers with OAuth can connect without the plugin; see
 
 Submit `plugins/aiready-claude` from this repository in the [Anthropic Developer Portal](https://claude.ai/directory/manage). The folder contains the Community-compatible Claude skills, a remote MCP server declaration, and the listing icon.
 
-The catalog manifest uses the plugin ID `plastorium-aiready` and displays the name AIReady.
+The catalog manifest uses the plugin ID `plastorium-aiready` and the display name Plastorium AI Visibility. The directory README links to the privacy policy.
 
 ## What is here
 

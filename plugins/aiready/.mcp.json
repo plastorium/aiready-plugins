@@ -4,7 +4,7 @@
       "type": "streamable-http",
       "url": "https://aiready.plastorium.com/api/mcp/v1",
       "headers": {
-        "x-aiready-plugin-version": "0.26.2"
+        "x-aiready-plugin-version": "0.27.0"
       }
     }
   }

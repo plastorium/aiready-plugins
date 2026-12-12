@@ -73,7 +73,7 @@ resolve a title; candidates → ask which).
    and leaves the status as it is. After accepting, say "added to the Plan —
    the work itself is still to be done". A setup step or a basic that
    `progress` lists (not a recommendation or task) is skipped or set aside
-   with `step_update`. Done when the result shows the saved decision.
+   with `step_update`. Done when the result shows the saved decision. Work of the person's own that matches no recommendation ("put fixing our hours on the plan", "add that to our plan") → `task_add` with the card (title, what it changes, why, steps, done when) and at least one cited scan; show the card and add it only once the person confirms it. Done when the result shows it added or already open.
 5. **We finished X → mark the Plan.** `task_update` with X and decision
    done: it marks a task done, and for an open recommendation accepts it and
    marks its tasks done in the same call (free), even where a work log is
