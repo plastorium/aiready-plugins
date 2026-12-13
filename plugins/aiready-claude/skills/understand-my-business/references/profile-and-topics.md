@@ -10,9 +10,9 @@ Detail for the `understand-my-business` skill; scopes are in [mcp-workflows.md](
 
 ## Competitors
 
-- `aiready competitors` (view all, tracked, suggested or in_answers; declined or promoted for what the person turned down or tracked from a suggestion) reads every store to the end; a name in its results is what the person means only when it matches one business.
-- `aiready competitors-track` tracks the competitors the person names (by name, website or a suggestion) or locks one (`lock: true`) so it stays in every comparison. It runs at once; adding raises every later comparing scan's cost, so say so after.
-- "Not my competitor" is a rejection that lasts: `aiready competitors-decline` with the name, website or id. It stops tracking it or declines the suggestion wherever it is (one business can sit in several places at once; the server handles every one) and records the decline, so discovery does not suggest it again. Removing a tracked competitor runs at once too; say it is out of later comparisons. Candidates → ask which business, never pick.
+- `competitors` if listed, otherwise `aiready competitors` (view all, tracked, suggested or in_answers; declined or promoted for what the person turned down or tracked from a suggestion) reads every store to the end; a name in its results is what the person means only when it matches one business.
+- `competitors_track` if listed, otherwise `aiready competitors-track` tracks the competitors the person names (by name, website or a suggestion) or locks one (`lock: true`) so it stays in every comparison. It runs at once; adding raises every later comparing scan's cost, so say so after.
+- "Not my competitor" is a rejection that lasts: `competitors_decline` if listed, otherwise `aiready competitors-decline` with the name, website or id. It stops tracking it or declines the suggestion wherever it is (one business can sit in several places at once; the server handles every one) and records the decline, so discovery does not suggest it again. Removing a tracked competitor runs at once too; say it is out of later comparisons. Candidates → ask which business, never pick.
 - Registry fixes (rename, split, merge a duplicate, restore a declined one) and finding more competitors: the tools in [feature-benchmarks.md](../../compare-competitors/references/feature-benchmarks.md).
 
 ## Topics

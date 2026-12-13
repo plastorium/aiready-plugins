@@ -160,25 +160,25 @@
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
     },
     {
-      "hash": "sha256:7116d0ed7deb82d7bf4ea58760ae37e11c79b6db5b1b3da2df0a8674e8437c34",
+      "hash": "sha256:8cb85e0c9cadd2c2b65d92f370082e6b48e5a72bd6b06ebcd9425f5006f7b3bf",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     },
     {
-      "hash": "sha256:7de75cc5c6045a3ec271c628fc9dafae1cb73a8ee085e865fb86832b1779e3ac",
+      "hash": "sha256:27d0bab7a1d4d07d556b0d9c2ab9256f6079ca7f01c19a23becc0614cd50f466",
       "rule_id": "AE1",
       "file": "SKILL.md",
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
     },
     {
-      "hash": "sha256:c1914ed504a8c2e48e6b6e50fb631e9b42b9fd81e03fff34b209acc54a1e02df",
+      "hash": "sha256:ccf797d78ab31b15968431246780641ffac83a6a5f0270eaf59cee61a53bad64",
       "rule_id": "AE1",
       "file": "SKILL.md",
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
     },
     {
-      "hash": "sha256:136e996b3b63e4cbc6d17ff34236772595537fea9656170903a595cc73594771",
+      "hash": "sha256:971a1e29c59ca27a4b89ab618dac544964777ec8494deb7c1ac1c396d1a56844",
       "rule_id": "AE1",
       "file": "SKILL.md",
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."

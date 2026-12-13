@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aiready": {
+      "type": "http",
+      "url": "https://aiready.plastorium.com/api/mcp"
+    }
+  }
+}

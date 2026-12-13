@@ -20,8 +20,10 @@ Reading the facts: `business_facts` lists them. A disagreement is decided here w
 
 - `business_facts_resolve` decides a conflict shown by `business_facts`: `keep: "mine"` keeps the value the person stated; `keep: "found"` with a `source` (a found sourceId from the same answer) adopts that value; `keep: "retract"` withdraws the value the person stated (no source needed). Each runs at once on the person's word; when the found value differs from the stated one, the result shows both values: say which replaced which. Nothing is deleted; both values stay as evidence.
 - `business_facts` may also list `identityDecisions`: licence-registry records whose name matches the business but whose evidence (each signal with its weight, a `score`, 3 links) neither links nor rejects them. None is the business's record yet. Show the person the record (registry, licence number, name, address, phone, `verifyUrl`) and its evidence, and ask whether it is theirs. On their answer, call `business_facts_resolve` with `identity` (the `identityId`) and `keep: "found"` (it is theirs) or `keep: "mine"` (it is not); no `fact` or `source`. The decision is kept: later registry reads never change it.
-- `business_material_add` accepts pasted text, uploaded file text, a public
-  document URL, or structured facts the person gave (`{ topic, name, value }`).
+- `business_material_add` accepts document text or structured facts the person
+  gave (`{ topic, name, value }`). Use a direct document URL only when the live
+  schema supports it. Otherwise ask for the document text or use
+  `aiready business-material-add` in a coding assistant with the CLI.
   Give source details. A URL accompanying pasted text is stored as provenance.
 - Any submission with text returns a proposal to store one document and run
   one paid AI extraction. Show both the storage and the cost from the proposal,

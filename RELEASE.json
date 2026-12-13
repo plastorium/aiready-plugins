@@ -1,9 +1,11 @@
 {
-  "version": "0.27.1",
+  "version": "0.28.0",
   "releaseNotes": [
-    "The Claude Community listing uses the name Plastorium AI Visibility. The plugin README links to the privacy policy. The Claude Community listing includes the AIReady privacy policy URL in its manifest."
+    "The Claude plugin is now named AIReady by Plastorium. The Claude directory README names the external AI model providers and explains what the plugin's tools can do with your data, credits, and access. In coding sessions, AIReady can sign in the CLI through your connected app. Reconnect once to enable it for future sessions. All chat packages use the same AIReady connection. If you connected through the former versioned URL, reconnect to AIReady and approve access again."
   ],
-  "permissionChanges": [],
+  "permissionChanges": [
+    "After you reconnect and approve access, AIReady can sign in the CLI for one selected project within the permissions you granted. CLI access expires after a day and ends if you remove the connection."
+  ],
   "migrations": [
     {
       "id": "retired-files-overlay",

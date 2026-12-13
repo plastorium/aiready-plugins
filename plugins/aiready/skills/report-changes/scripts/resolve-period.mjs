@@ -141,7 +141,7 @@ const startOfDay = (n, timeZone) => {
   return wallParts(lo * 1000, timeZone);
 };
 // "to" is exclusive (the server compares with "lt"): the first instant of the
-// day after the range, so the range's last second is included.
+// day after the range, which includes the final second of the range.
 const instants = (span, timeZone) => ({
   from: startOfDay(span.from, timeZone),
   to: startOfDay(span.to + 1, timeZone),

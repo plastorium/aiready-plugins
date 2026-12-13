@@ -4,9 +4,9 @@ Any client that supports **remote MCP servers over Streamable HTTP with
 OAuth** can use AIReady. The plugin adds skills that make answers better; the
 connection alone gives the client the tools.
 
-| Server  | URL                                         | What it is                     |
-| ------- | ------------------------------------------- | ------------------------------ |
-| AIReady | `https://aiready.plastorium.com/api/mcp/v1` | the chat tools, one connection |
+| Server  | URL                                      | What it is                     |
+| ------- | ---------------------------------------- | ------------------------------ |
+| AIReady | `https://aiready.plastorium.com/api/mcp` | the chat tools, one connection |
 
 Connect this one server; the plugin connects the same one. Setup and bulk work run with the aiready CLI in a coding assistant.
 
@@ -18,7 +18,7 @@ check your client's MCP documentation for "remote" or "HTTP" servers.
 ## Claude Code (without the plugin)
 
 ```bash
-claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp/v1
+claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp
 ```
 
 ## Cursor, Windsurf and clients using `mcpServers`
@@ -26,7 +26,7 @@ claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp/v
 ```json
 {
   "mcpServers": {
-    "aiready": { "url": "https://aiready.plastorium.com/api/mcp/v1" }
+    "aiready": { "url": "https://aiready.plastorium.com/api/mcp" }
   }
 }
 ```
@@ -38,7 +38,7 @@ claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp/v
   "servers": {
     "aiready": {
       "type": "http",
-      "url": "https://aiready.plastorium.com/api/mcp/v1"
+      "url": "https://aiready.plastorium.com/api/mcp"
     }
   }
 }
@@ -49,7 +49,7 @@ claude mcp add --transport http aiready https://aiready.plastorium.com/api/mcp/v
 ```json
 {
   "mcpServers": {
-    "aiready": { "httpUrl": "https://aiready.plastorium.com/api/mcp/v1" }
+    "aiready": { "httpUrl": "https://aiready.plastorium.com/api/mcp" }
   }
 }
 ```

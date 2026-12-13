@@ -10,7 +10,7 @@
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
     },
     {
-      "hash": "sha256:01a25a3cef48186158d159307b906adc0b3af43482190003199475a8535ed08c",
+      "hash": "sha256:e78e07621021b670e89293e0512ae95b136f89721852d8e0b7858919cf7a6b64",
       "rule_id": "EA2",
       "file": "SKILL.md",
       "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."

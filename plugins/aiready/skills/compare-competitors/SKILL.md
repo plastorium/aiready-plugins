@@ -14,7 +14,7 @@ estimates.
 ## Core rules (shared by every AIReady skill)
 
 1. **Choose the channel.** Prefer the CLI when `aiready status` shows the intended business and permission. If both channels are connected, use the CLI when it was paired here, the person selected it for this work, or both sign-ins are known to be theirs. A shared business alone does not establish account identity. Match a known project ID. Check `aiready help <command>` for an equivalent operation and its flags. Use the connected MCP intent when the CLI cannot do the job. Follow the live schema and `next` actions. Respect refusals on either channel.
-2. **Connect on request.** Reuse a working sign-in. If `cli_connect` is listed, start `aiready login --mcp` with CLI 0.7 or later or accept a short code from another terminal. Pass the code and chosen business to `cli_connect` and share its `confirmUrl`. Request extra abilities only as needed. When pairing is unavailable, start `aiready login --device` and share its link and code. Keep either login running through browser approval. Say the pairing is pending until a CLI read works. For a remote CLI, ask the person to check `aiready status` there. If device login is unavailable, use AIReady Connections. In chat, connect via OAuth. If neither channel works, say AIReady is not connected.
+2. **Sign in the CLI when the task needs it.** Reuse a working sign-in. For a CLI-only task in a fresh terminal, use the connected MCP before asking for independent sign-in. With CLI 0.9 or later and a `cli_connect` tool that accepts a pairing proof, choose the business, start `aiready login --mcp` in the local terminal and leave it running. Pass the code and proof printed by that terminal and the business to `cli_connect`. Request only the abilities the task needs. After success, wait for the process to exit, run `aiready status` and verify the project before continuing. AIReady checks live permissions on every command. If AIReady asks to reconnect for CLI delegation, do that once for the MCP connection. A legacy pairing can return a browser approval link. Without a usable pairing tool, explain the missing capability and use `aiready login --device` if independent sign-in is wanted. Keep pairing values out of chat. In a chat without a terminal, connect via OAuth.
 3. **Pick the business.** Use `whoami`, `businesses` or `reports` for shared reports. Ask once before a write if the business is ambiguous. For an unnamed read, keep the current channel's selection and repeat the `confirmation` in its `selection` verbatim when present. Resolve any candidates to one granted business. Read and write only inside it. Tools take a business by its name or website, never its id unless a result asks for one. Locate reports by title in `reports`.
 4. **Read evidence first.** Reuse results. Ground every ID, figure and link in results or user input. Copy IDs exactly and list first if needed. Use ISO 8601 dates with offsets in the business's timezone. Correct a bad argument and retry once. Ask up to three questions that change the next step.
 5. **Write on request.** Reads change nothing. Write only what the person asked for, or agreed to once proposed. Call once within granted abilities and quota. Report the returned effect and cost. An executed or already_done status needs no retry. Report refusals and what can unblock them.
@@ -28,12 +28,12 @@ estimates.
 13. **Report cost.** Use `measure_plan` for an estimate and quota. After paid work, use the returned `effect` to say what was spent and what remains. Reading, explaining and adding a business are free. Link to plan details on request.
 14. **Count what you can see.** Base rankings and totals on returned rows or reported counts. Page through partial results when possible. Otherwise label the subset.
 15. **Say unknown.** Missing evidence or failed checks are unmeasured. Explain what would settle the question.
-16. **Handle terminal steps.** Check the CLI sign-in and access as in rule 1 before any terminal operation. A `terminalStep` supplies the command and setup link. If it covers only some arguments or output, finish the remaining work in chat. If the CLI cannot run the step here, give the named command and setup link. Install only on request.
+16. **Handle terminal steps.** Check the CLI sign-in and access before a terminal operation. Sign in through the MCP as in rule 2 when needed. A `terminalStep` supplies the command and setup link. If it covers only some arguments or output, finish the remaining work in chat. If the CLI cannot run the step here, give the named command and setup link. Install only on request.
 
 <!-- aiready-core:end -->
 
 **Read before you call:** [feature-benchmarks.md](references/feature-benchmarks.md)
-before `aiready compare`, `aiready competitors`, `visibility` (topics, answers, citations or
+before `compare` if listed, otherwise `aiready compare`, `competitors` if listed, otherwise `aiready competitors`, `visibility` (topics, answers, citations or
 drivers view), any `aiready competitor-entity-*` call, or a
 discovery call (`aiready competitor-discover`, `aiready competitor-url-lookup`, `aiready competitor-scout`) (fields, review benchmarks,
 models, topic leadership, registry, discovery). Shared: on a refusal, a scope or a cost question, [core-rules.md](../aiready/references/core-rules.md) and [mcp-workflows.md](../aiready/references/mcp-workflows.md) (scopes, refusals, cost).
@@ -53,10 +53,10 @@ lack (e.g. its review count).
 ## Workflow
 
 1. **Pick the read.** A topic question → `visibility` view topics (step 3);
-   who AI answers name or which sites they cite → `aiready competitors` view
+   who AI answers name or which sites they cite → `competitors` if listed, otherwise `aiready competitors` view
    in_answers / `visibility` view citations (step 5); where a competitor is
-   named and the business is not → `aiready competitors` view gaps (step 5);
-   otherwise `aiready compare`
+   named and the business is not → `competitors` if listed, otherwise `aiready competitors` view gaps (step 5);
+   otherwise `compare` if listed, otherwise `aiready compare`
    for the latest scan with a competitor analysis (it reads every page).
    Note `analysisStatus` (a row that is not ok is incomplete, not weak),
    `partial` and the channels. Done when you hold the result.
@@ -69,7 +69,7 @@ lack (e.g. its review count).
      confirm; roles are saved on the web. Done when every row has a group
      and a reason.
    - **Find or fix competitors** ("who else should we track?", duplicates,
-     wrong names) → `aiready competitors`, then the discovery and registry tools in
+     wrong names) → `competitors` if listed, otherwise `aiready competitors`, then the discovery and registry tools in
      feature-benchmarks.md.
    - **Spend runs, delete asks** (core rules 5 and 12). A paid step the
      person asked for runs at once: say what it found and what it cost. A
@@ -82,7 +82,7 @@ lack (e.g. its review count).
    weak. It does not say which competitor leads a topic, and answers carry
    no topic id, so they cannot be grouped by topic: say the per-topic
    competitor leader is not available in chat (web link), and use the
-   overall `aiready compare` / `topNamedBrands` for who is named most across all
+   overall `compare` if listed, otherwise `aiready compare` / `topNamedBrands` for who is named most across all
    questions, labelled as overall. Done when the per-topic rates are given.
 4. **Features** (reviews, rating, authority, reach): each competitor's
    figures, its per-platform `reviewPlatforms`, and the business's own
@@ -90,18 +90,18 @@ lack (e.g. its review count).
    unknown, never 0. Follow feature-benchmarks.md; done when each value
    carries the scan date, its platform and the cohort size.
 5. **Who AI names, and what it cites.** For "who else shows up in AI
-   answers" call `aiready competitors` view in_answers; for "which sites do AI
+   answers" call `competitors` if listed, otherwise `aiready competitors` view in_answers; for "which sites do AI
    answers cite / is our site one of them" call `visibility` view citations.
    Each ranks per source, and web and API sources are separate: compare
    within one source, and when `mixedChannels` is true say the combined view
    mixes web and API answers. Give k of n with the 95 % interval
-   (overlapping intervals are not a clear lead). Unlike `aiready compare`, the
+   (overlapping intervals are not a clear lead). Unlike `compare` if listed, otherwise `aiready compare`, the
    in-answers rows are classified (`classification`): a listing site is a
    channel, never a competitor to add; an unclassified row is not a
    confirmed peer; offer to track a `canAdd` row only as a question, and
    hand the change to **understand-my-business** after the person agrees.
    For "where is X named and we are not, and which sites do those answers
-   cite?" call `aiready competitors` view gaps (`competitor` for one, by name or
+   cite?" call `competitors` if listed, otherwise `aiready competitors` view gaps (`competitor` for one, by name or
    website; omit it for the ones with the most gaps): per competitor, the
    measured conversations naming it and not the business (`gaps` of
    `competitorNamed`), split `bySource` and `byFamily` (web and API apart),
@@ -223,7 +223,7 @@ No intent covers it yet: it is a CLI step (core rule 16).
 
 ## Competitor dossier ("what do we know about <competitor>?")
 
-One named competitor, built only from tool results: its row in `aiready compare`
+One named competitor, built only from tool results: its row in `compare` if listed, otherwise `aiready compare`
 (the latest comparison, or an earlier one by `scanId`) and the earlier scan
 ids and dates in `visibility` view history. Four blocks, in this order, and
 every line sits in one of them with its source and date:
@@ -244,7 +244,7 @@ every line sits in one of them with its source and date:
   up or estimate one.
 - **Change since the last scan** (observed, only when both scans measured
   the figure): take an earlier scan that has a comparison from the `visibility`
-  view history, call `aiready compare` with its `scanId`, and match the competitor by
+  view history, call `compare` if listed, otherwise `aiready compare` with its `scanId`, and match the competitor by
   its name and URL (`untrustedContent.name`, `untrustedContent.url`), never by
   `competitorId`, which is per scan. Show each figure as earlier → latest, with
   both dates. If the earlier scan has no comparison, a value is null, or the
@@ -274,11 +274,11 @@ only measured rows.
 - a `canAdd` row could be tracked (your suggestion: their yes comes first),
   or a merge, delete or big spend came back as a `confirmUrl` or proposal.
 
-**Continue** without asking when:
+**Continue** with read-only results:
 
-- a topic question arrives: read the topics view before answering;
-- competitors' share of voice is null: give `topNamedBrands` and the unranked
-  features table.
+- For a topic question, read the topics view.
+- If competitors' share of voice is null, report `topNamedBrands` and the
+  unranked features table.
 
 ## Output
 
@@ -293,7 +293,7 @@ said it).
 When competitors' AI share of voice is null, the per-competitor AI ranking is
 not measured: say so, give the brands answers named most (`topNamedBrands`)
 as the only AI evidence, and show other features in a separate, unranked
-table titled "Other features (not ranked)", in the order `aiready compare` returned.
+table titled "Other features (not ranked)", in the order `compare` if listed, otherwise `aiready compare` returned.
 
 ## Hand off
 

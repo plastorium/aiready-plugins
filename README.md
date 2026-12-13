@@ -35,7 +35,7 @@ claude plugin marketplace add plastorium/aiready-plugins
 claude plugin install aiready@plastorium
 ```
 
-These archives connect to AIReady Standard v1 (`/api/mcp/v1`). Setup and bulk
+These archives connect to AIReady Standard (`/api/mcp`). Setup and bulk
 work (prompt studies, webhooks, report authoring and similar) run with the
 aiready CLI in a coding assistant; the skills name the command.
 
@@ -78,7 +78,7 @@ servers with OAuth can connect without the plugin; see
 
 Submit `plugins/aiready-claude` from this repository in the [Anthropic Developer Portal](https://claude.ai/directory/manage). The folder contains the Community-compatible Claude skills, a remote MCP server declaration, and the listing icon.
 
-The catalog manifest uses the plugin ID `plastorium-aiready` and the display name Plastorium AI Visibility. The directory README links to the privacy policy.
+The catalog manifest uses the plugin ID `aiready-by-plastorium` and the display name AIReady by Plastorium. The directory README links to the privacy policy.
 
 ## What is here
 

@@ -13,7 +13,7 @@ and what cannot be compared.
 ## Core rules (shared by every AIReady skill)
 
 1. **Choose the channel.** Prefer the CLI when `aiready status` shows the intended business and permission. If both channels are connected, use the CLI when it was paired here, the person selected it for this work, or both sign-ins are known to be theirs. A shared business alone does not establish account identity. Match a known project ID. Check `aiready help <command>` for an equivalent operation and its flags. Use the connected MCP intent when the CLI cannot do the job. Follow the live schema and `next` actions. Respect refusals on either channel.
-2. **Connect on request.** Reuse a working sign-in. If `cli_connect` is listed, start `aiready login --mcp` with CLI 0.7 or later or accept a short code from another terminal. Pass the code and chosen business to `cli_connect` and share its `confirmUrl`. Request extra abilities only as needed. When pairing is unavailable, start `aiready login --device` and share its link and code. Keep either login running through browser approval. Say the pairing is pending until a CLI read works. For a remote CLI, ask the person to check `aiready status` there. If device login is unavailable, use AIReady Connections. In chat, connect via OAuth. If neither channel works, say AIReady is not connected.
+2. **Sign in the CLI when the task needs it.** Reuse a working sign-in. For a CLI-only task in a fresh terminal, use the connected MCP before asking for independent sign-in. With CLI 0.9 or later and a `cli_connect` tool that accepts a pairing proof, choose the business, start `aiready login --mcp` in the local terminal and leave it running. Pass the code and proof printed by that terminal and the business to `cli_connect`. Request only the abilities the task needs. After success, wait for the process to exit, run `aiready status` and verify the project before continuing. AIReady checks live permissions on every command. If AIReady asks to reconnect for CLI delegation, do that once for the MCP connection. A legacy pairing can return a browser approval link. Without a usable pairing tool, explain the missing capability and use `aiready login --device` if independent sign-in is wanted. Keep pairing values out of chat. In a chat without a terminal, connect via OAuth.
 3. **Pick the business.** Use `whoami`, `businesses` or `reports` for shared reports. Ask once before a write if the business is ambiguous. For an unnamed read, keep the current channel's selection and repeat the `confirmation` in its `selection` verbatim when present. Resolve any candidates to one granted business. Read and write only inside it. Tools take a business by its name or website, never its id unless a result asks for one. Locate reports by title in `reports`.
 4. **Read evidence first.** Reuse results. Ground every ID, figure and link in results or user input. Copy IDs exactly and list first if needed. Use ISO 8601 dates with offsets in the business's timezone. Correct a bad argument and retry once. Ask up to three questions that change the next step.
 5. **Write on request.** Reads change nothing. Write only what the person asked for, or agreed to once proposed. Call once within granted abilities and quota. Report the returned effect and cost. An executed or already_done status needs no retry. Report refusals and what can unblock them.
@@ -27,7 +27,7 @@ and what cannot be compared.
 13. **Report cost.** Use `measure_plan` for an estimate and quota. After paid work, use the returned `effect` to say what was spent and what remains. Reading, explaining and adding a business are free. Link to plan details on request.
 14. **Count what you can see.** Base rankings and totals on returned rows or reported counts. Page through partial results when possible. Otherwise label the subset.
 15. **Say unknown.** Missing evidence or failed checks are unmeasured. Explain what would settle the question.
-16. **Handle terminal steps.** Check the CLI sign-in and access as in rule 1 before any terminal operation. A `terminalStep` supplies the command and setup link. If it covers only some arguments or output, finish the remaining work in chat. If the CLI cannot run the step here, give the named command and setup link. Install only on request.
+16. **Handle terminal steps.** Check the CLI sign-in and access before a terminal operation. Sign in through the MCP as in rule 2 when needed. A `terminalStep` supplies the command and setup link. If it covers only some arguments or output, finish the remaining work in chat. If the CLI cannot run the step here, give the named command and setup link. Install only on request.
 
 <!-- aiready-core:end -->
 
@@ -100,7 +100,7 @@ step 7: it needs no period comparison first.
    Per AI system over a period: view engines with `since` (its `change`
    gives each location's rates, compared scans and verdict as the web shows).
    Done when every number is on the comparable subset or labelled.
-4. **Competitors:** `aiready compare` with view `changes` (in the CLI,
+4. **Competitors:** `compare` if listed, otherwise `aiready compare` with view `changes` (in the CLI,
    `aiready competitor-activity`): each competitor's observed changes between its
    two latest analyses with both dates, posture, activity and a proposed
    scan tier, most active first. Report what was observed, not what they
@@ -142,13 +142,14 @@ comparable subset, and every other period stands alone with no delta.
 - a share outside the organization or a delete returns a `confirmUrl`: give
   it and end the turn (publish and unshare run at once when asked).
 
-**Continue** without asking when:
+**Continue** with the requested report or a read:
 
-- the period is a phrase ("last month"): state the dates you resolved and
-  read them, open to correction;
-- only one scan exists: say a change needs a second one and offer it;
-- a report is asked for and no scan falls inside its period: make it
-  (step 7) and say which scan date it reports.
+- For a relative period such as "last month", state the dates used and read
+  the matching results.
+- If only one scan exists, explain that a comparison needs a second scan and
+  offer to plan it.
+- If a requested report has no scan in its period, follow step 7 and label
+  the scan date used.
 
 ## Output
 
