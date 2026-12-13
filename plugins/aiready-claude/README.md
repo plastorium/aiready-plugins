@@ -2,7 +2,9 @@
 
 AIReady helps businesses and agencies see where AI assistants mention them, compare measured results with competitors, and decide what to improve. Use the plugin to review completed scans and reports, examine the supporting evidence for recommendations, and track work in your AIReady plan.
 
-Connect your AIReady account with OAuth when Claude prompts you. The tools available depend on your project's access and the permissions you grant.
+Connect your AIReady account with OAuth when Claude prompts you. The tools available depend on your project's access and the permissions you grant. The plugin connects to [Plastorium's AIReady MCP server](https://aiready.plastorium.com/api/mcp).
+
+With the relevant permissions the server can send feedback to Plastorium, share reports and revoke access, permanently delete saved questions, and use AIReady credits or quota for scans and other paid analysis.
 
 ## How external AI models are used
 
@@ -12,10 +14,10 @@ When AIReady automatically generates scan questions or extracts facts from a doc
 
 ## What the MCP tools can do
 
-- **Send.** The tools can send feedback and a summary you approve to the AIReady team.
-- **Publish.** The tools can share a version of a saved report with a selected recipient outside your organization. After you approve it in AIReady, you get an invitation link to copy and send. The recipient signs in with the invited email address.
-- **Delete.** The tools can permanently delete saved scan questions or suggestions and remove saved services, sources, business locations or markets. Deleting a question keeps its past answers.
+- **Send.** `share_feedback` sends the AIReady team the selected business, category, related tool and feedback summary after you approve. It excludes conversation history.
+- **Publish.** `report_share` shares a saved report revision with a selected email address outside your organization. After you approve in AIReady, you get an invitation link to copy and send. The recipient signs in with the invited email address. `report_share_reissue` can replace an invitation and invalidate the previous link.
+- **Delete.** `prompts_delete` and `prompts_reject` can permanently remove saved scan questions. Past answers are kept. Other tools can remove tracked competitors, saved services, business sources, measurement locations or markets.
 - **Spend credits or quota.** Manual scans can spend credits on credit-metered accounts. Scheduled scans use credits or a scheduled-scan allowance, depending on the account. Analyzing selected competitors or extracting facts from pasted material can also spend credits. Loading historical rankings, links, search interest, or reviews can start paid recurring updates on plans without automatic history. A cost preview is available for scans. Canceling a scan does not refund completed work.
-- **Change access.** The tools can revoke report shares, invitations, recipient access or links. They can also link the AIReady CLI to one selected business with prior delegation consent. Earlier CLI versions require browser approval.
+- **Change access.** `report_unshare` revokes report shares, invitations, recipient access or links. `cli_connect` can link an existing AIReady CLI to one selected business with prior delegation consent. Earlier CLI versions require browser approval.
 
 [About AIReady](https://aiready.plastorium.com/about) · [Support](https://aiready.plastorium.com/support) · [Privacy policy](https://aiready.plastorium.com/privacy) · [MIT license](https://github.com/plastorium/aiready-plugins/blob/main/LICENSE)

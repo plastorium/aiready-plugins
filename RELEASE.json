@@ -1,7 +1,7 @@
 {
-  "version": "0.28.0",
+  "version": "0.29.0",
   "releaseNotes": [
-    "The Claude plugin is now named AIReady by Plastorium. The Claude directory README names the external AI model providers and explains what the plugin's tools can do with your data, credits, and access. In coding sessions, AIReady can sign in the CLI through your connected app. Reconnect once to enable it for future sessions. All chat packages use the same AIReady connection. If you connected through the former versioned URL, reconnect to AIReady and approve access again."
+    "Replay a completed Industry Scan from the AIReady CLI using its approved prompts, models and markets. AIReady explains how it tracks your progress views and which actions are available through the Claude plugin. Look for the Plastorium P in light and dark themes when you select AIReady in chat."
   ],
   "permissionChanges": [
     "After you reconnect and approve access, AIReady can sign in the CLI for one selected project within the permissions you granted. CLI access expires after a day and ends if you remove the connection."
