@@ -133,3 +133,9 @@ forks must not use them to suggest they are the official plugin.
 Use of the AIReady service is governed by its
 [terms](https://aiready.plastorium.com/terms) and
 [privacy policy](https://aiready.plastorium.com/privacy).
+
+## More assistants
+
+Find the Gemini Apps connector, Antigravity and Cursor packages, the OpenClaw
+and Hermes skill, and Muse Code setup in the
+[marketplace installation guide](docs/marketplace-install.md).

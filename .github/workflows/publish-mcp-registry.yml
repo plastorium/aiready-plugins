@@ -1,0 +1,42 @@
+name: Publish MCP Registry entry
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'plastorium/aiready-plugins' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      - name: Download the pinned MCP publisher
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --silent --show-error --location \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.30/mcp-publisher_linux_amd64.tar.gz \
+            --output "$archive"
+          echo "a0d546ee7d174b8c47465be5053df11992faf805cc13fb76720cb5c7b446247f  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+
+      - name: Publish the released server manifest
+        working-directory: distribution/registry
+        run: |
+          set -euo pipefail
+          jq -e --arg version "$(cat ../../VERSION)" \
+            '.name == "io.github.plastorium/aiready" and .version == $version' server.json
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish

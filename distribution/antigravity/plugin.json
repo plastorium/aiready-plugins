@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "aiready",
+  "version": "0.30.0",
+  "author": {
+    "name": "Plastorium"
+  },
+  "description": "Review your business's visibility in AI answers, compare competitors, and track changes across AIReady reports.",
+  "homepage": "https://aiready.plastorium.com/about",
+  "repository": "https://github.com/plastorium/aiready-plugins",
+  "license": "MIT",
+  "displayName": "AIReady",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "AIReady, show where my business appeared in AI answers.",
+    "AIReady, compare my business with its tracked competitors.",
+    "Summarize what changed since my previous AIReady report."
+  ]
+}

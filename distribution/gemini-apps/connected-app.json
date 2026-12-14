@@ -1,0 +1,19 @@
+{
+  "name": "AIReady",
+  "description": "Review your business's visibility in AI answers, compare competitors, and track changes across AIReady reports.",
+  "mcpUrl": "https://aiready.plastorium.com/api/mcp",
+  "capabilities": [
+    "Review visibility in AI answers by engine and market",
+    "Compare your business with tracked competitors",
+    "Summarize changes across completed measurements"
+  ],
+  "examplePrompts": [
+    "@AIReady, show where my business appeared in AI answers.",
+    "@AIReady, compare my business with its tracked competitors.",
+    "Summarize what changed since my previous AIReady report."
+  ],
+  "accountLinkingLogo": "assets/account-linking-logo.svg",
+  "termsUrl": "https://aiready.plastorium.com/terms",
+  "privacyUrl": "https://aiready.plastorium.com/privacy",
+  "websiteUrl": "https://aiready.plastorium.com/about"
+}

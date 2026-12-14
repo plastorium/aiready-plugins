@@ -1,0 +1,9 @@
+{
+  "mcp_servers": {
+    "aiready": {
+      "transport": "streamable_http",
+      "url": "https://aiready.plastorium.com/api/mcp",
+      "mode": "optional"
+    }
+  }
+}

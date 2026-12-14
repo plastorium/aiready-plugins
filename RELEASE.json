@@ -1,7 +1,7 @@
 {
-  "version": "0.29.0",
+  "version": "0.30.0",
   "releaseNotes": [
-    "Replay a completed Industry Scan from the AIReady CLI using its approved prompts, models and markets. AIReady explains how it tracks your progress views and which actions are available through the Claude plugin. Look for the Plastorium P in light and dark themes when you select AIReady in chat."
+    "Set up a new Industry Scan and review its questions from the AIReady CLI. Find new assistant packages and the Gemini Apps listing assets in the public plugin repository."
   ],
   "permissionChanges": [
     "After you reconnect and approve access, AIReady can sign in the CLI for one selected project within the permissions you granted. CLI access expires after a day and ends if you remove the connection."
