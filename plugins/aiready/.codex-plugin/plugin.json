@@ -23,7 +23,7 @@
     "termsOfServiceURL": "https://aiready.plastorium.com/terms"
   },
   "name": "aiready",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "description": "Scan your website and measure how visible your business is in AI answers. Add business context, choose improvements, and track progress in AIReady.",
   "author": {
     "name": "Plastorium"

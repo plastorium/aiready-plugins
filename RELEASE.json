@@ -1,7 +1,7 @@
 {
-  "version": "0.30.0",
+  "version": "0.31.0",
   "releaseNotes": [
-    "Set up a new Industry Scan and review its questions from the AIReady CLI. Find new assistant packages and the Gemini Apps listing assets in the public plugin repository."
+    "The Claude Directory plugin uses the connected AIReady tools for its guidance, including scan estimates, reporting, and project changes. Download saved Industry Scan answers from the AIReady CLI."
   ],
   "permissionChanges": [
     "After you reconnect and approve access, AIReady can sign in the CLI for one selected project within the permissions you granted. CLI access expires after a day and ends if you remove the connection."
