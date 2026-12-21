@@ -14,7 +14,7 @@ interview.
 ## Core rules (shared by every AIReady skill)
 
 1. **Choose the channel.** Prefer the CLI when `aiready status` shows the intended business and permission. If both channels are connected, use the CLI when it was paired here, the person selected it for this work, or both sign-ins are known to be theirs. A shared business alone does not establish account identity. Match a known project ID. Check `aiready help <command>` for an equivalent operation and its flags. Use the connected MCP intent when the CLI cannot do the job. Follow the live schema and `next` actions. Respect refusals on either channel.
-2. **Sign in the CLI when the task needs it.** Reuse a working sign-in. For a CLI-only task in a fresh terminal, use the connected MCP before asking for independent sign-in. With CLI 0.9 or later and a `cli_connect` tool that accepts a pairing proof, choose the business, start `aiready login --mcp` in the local terminal and leave it running. Pass the code and proof printed by that terminal and the business to `cli_connect`. Request only the abilities the task needs. After success, wait for the process to exit, run `aiready status` and verify the project before continuing. AIReady checks live permissions on every command. If AIReady asks to reconnect for CLI delegation, do that once for the MCP connection. A legacy pairing can return a browser approval link. Without a usable pairing tool, explain the missing capability and use `aiready login --device` if independent sign-in is wanted. Keep pairing values out of chat. In a chat without a terminal, connect via OAuth.
+2. **Sign in the CLI when the task needs it.** Reuse a working sign-in. For a CLI-only task in a fresh terminal, use the connected MCP before asking for independent sign-in. With CLI 0.9 or later and a `cli_connect` tool that accepts a pairing proof, choose the business, start `aiready login --mcp write-and-scan` in the local terminal and leave it running. Pass the code and proof printed by that terminal and the business to `cli_connect`. AIReady grants only what the MCP connection holds; use a narrower access word (`read`, `write` or `scan`) when the person asks for less. Scan access alone spends nothing: a scan still needs the person's request. After success, wait for the process to exit, run `aiready status` and verify the project before continuing. AIReady checks live permissions on every command. If AIReady asks to reconnect for CLI delegation, do that once for the MCP connection. A legacy pairing can return a browser approval link. Without a usable pairing tool, explain the missing capability and use `aiready login --device` if independent sign-in is wanted. Keep pairing values out of chat. In a chat without a terminal, connect via OAuth.
 3. **Pick the business.** Use `whoami`, `businesses` or `reports` for shared reports. Ask once before a write if the business is ambiguous. For an unnamed read, keep the current channel's selection and repeat the `confirmation` in its `selection` verbatim when present. Resolve any candidates to one granted business. Read and write only inside it. Tools take a business by its name or website, never its id unless a result asks for one. Locate reports by title in `reports`.
 4. **Read evidence first.** Reuse results. Ground every ID, figure and link in results or user input. Copy IDs exactly and list first if needed. Use ISO 8601 dates with offsets in the business's timezone. Correct a bad argument and retry once. Ask up to three questions that change the next step.
 5. **Write on request.** Reads change nothing. Write only what the person asked for, or agreed to once proposed. Call once within granted abilities and quota. Report the returned effect and cost. An executed or already_done status needs no retry. Report refusals and what can unblock them.
@@ -25,7 +25,7 @@ interview.
 10. **Link for action.** Use the most specific link returned when the next step is on the web or the person asks. Give each link once.
 11. **Explain the refusal.** Name the missing ability, project or limit. Suggest reconnecting for missing access. For a refused scan, call `measure_plan` to explain what remains available. Do not retry a refused repeat or daily-limit scan.
 12. **Confirm the returned proposal.** Show its effect. Share a `confirmUrl` immediately for browser approval. For a `confirmToken`, wait for a fresh yes and use the proposing connection. Send only the token to the indicated intent, which may differ from the first tool. Use `proposal_withdraw` on decline, on the same connection. For a legacy operation, reuse its arguments and `idempotencyKey` and send `confirmToken` to approve or `cancel: true` to decline.
-13. **Report cost.** Use `measure_plan` for an estimate and quota. After paid work, use the returned `effect` to say what was spent and what remains. Reading, explaining and adding a business are free. Link to plan details on request.
+13. **Report cost.** Use `measure_plan` for an estimate and quota. After paid work, use the returned `effect` to say what was spent and what remains. Reading and explaining are free; adding a new business starts onboarding, billed as in the web app. Link to plan details on request.
 14. **Count what you can see.** Base rankings and totals on returned rows or reported counts. Page through partial results when possible. Otherwise label the subset.
 15. **Say unknown.** Missing evidence or failed checks are unmeasured. Explain what would settle the question.
 16. **Handle terminal steps.** Check the CLI sign-in and access before a terminal operation. Sign in through the MCP as in rule 2 when needed. A `terminalStep` supplies the command and setup link. If it covers only some arguments or output, finish the remaining work in chat. If the CLI cannot run the step here, give the named command and setup link. Install only on request.
@@ -64,7 +64,10 @@ When the person asks for a first check and gives the website, use `first_check`
 if available. It can use an existing business or add a new one. Open an
 existing measurement with `measure_status`. For a proposal, show its scope
 and cost. After the person agrees in a later turn, call `measure` with the
-proposal's `confirmToken`.
+proposal's `confirmToken`. If it says the business name is not confirmed,
+show the suggested name (or say none was found) and ask the person for the
+name; save their answer, or the web address only if they choose it, with
+`business_correct` `facts.brandName`, then ask again.
 
 1. **Find the business.** `businesses` (skip it when the business id is already known from an earlier result in this conversation); for a report-only grant, hand off to
    **report-changes**. Tools match a business by name or website; candidates
@@ -87,7 +90,8 @@ proposal's `confirmToken`.
      to AIReady and, if `business_add` is in your tools, offer to add it;
    - URL given with a request to be set up → that is the request: call
      `business_add` with the URL now. It returns the business if it already
-     exists, starts no measurement and spends nothing. Then propose only the
+     exists, starts no measurement; for a new business only, AIReady starts studying
+     the site to draft the profile (onboarding, billed as in the web app). Then propose only the
      profile values that change the analysis for this business type
      (business-types.md) — "I'll set this up as a residential plumber
      serving Portland, OR — correct?" — and hand the first analysis to
@@ -131,7 +135,15 @@ proposal's `confirmToken`.
    makes scans ask it. Changing jobs can change which questions are asked, so
    repeat the result's comparability sentence (run-a-scan § Prompts). Reading the facts and
    discrepancies is `business_facts`, and a disagreement is
-   decided here with `business_facts_resolve`. The person's own material (a
+   decided here with `business_facts_resolve`
+   (`aiready business-facts-resolve`), not `business_correct`, whenever the
+   person names no new value: "keep the one I gave you" is `keep: "mine"`,
+   "the website is right" is `keep: "found"` with its `source`, and "forget
+   the value I gave you" is `keep: "retract"`. When the person says the
+   website or the web is out of date or wrong while naming a fact (a phone,
+   an address, hours), read `business_facts` first: it shows the stated and
+   found values side by side, and the question is which one to keep, not a
+   new website address. The person's own material (a
    price list, a review export, call notes) is kept with `business_material_add`:
    send document text or structured facts they gave, with source details.
    Use a direct document URL only when the live tool schema supports it.

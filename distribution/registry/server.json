@@ -3,7 +3,7 @@
   "name": "io.github.plastorium/aiready",
   "title": "AIReady by Plastorium",
   "description": "Review AI visibility, compare competitors, and track changes in AIReady reports.",
-  "version": "0.31.0",
+  "version": "0.31.1",
   "websiteUrl": "https://aiready.plastorium.com/about",
   "repository": {
     "url": "https://github.com/plastorium/aiready-plugins",

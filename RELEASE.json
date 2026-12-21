@@ -1,7 +1,7 @@
 {
-  "version": "0.31.0",
+  "version": "0.31.1",
   "releaseNotes": [
-    "The Claude Directory plugin uses the connected AIReady tools for its guidance, including scan estimates, reporting, and project changes. Download saved Industry Scan answers from the AIReady CLI."
+    "Before the first check of a business added from its website alone, the assistant asks you to confirm the business name it found, instead of asking AI about the web address. A new business's first questions are now written by AIReady and shown for your approval before the first scan. Merging duplicate competitors now takes one confirmation for the whole list, and the confirmation page shows each competitor's name and website. When your assistant signs in the AIReady command line through the chat connection, it now asks for the same write and scan access the connection has, instead of read-only. Requests to keep, adopt or withdraw a stated business fact now go to the tool that decides fact disagreements. Find publication recommendations for your own pages and open their briefs even when a project has many external placements. The assistant can set up the AIReady site tracker for your website, give you the line to paste, change what it counts, and show what it counted in the last 30 days. When you add a business from chat, AIReady studies its website right away, as it does in the web app. A remark that the website has a fact wrong now leads to comparing the saved and found values. Install AIReady from the Plastorium marketplace in Cursor and Grok Build. Recover missing Industry Scan answers in a new cycle that carries forward saved answers and refreshes brand counts."
   ],
   "permissionChanges": [
     "After you reconnect and approve access, AIReady can sign in the CLI for one selected project within the permissions you granted. CLI access expires after a day and ends if you remove the connection."

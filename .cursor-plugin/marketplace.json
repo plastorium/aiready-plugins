@@ -1,0 +1,12 @@
+{
+  "name": "plastorium",
+  "owner": {
+    "name": "Plastorium"
+  },
+  "plugins": [
+    {
+      "name": "aiready",
+      "source": "distribution/cursor"
+    }
+  ]
+}

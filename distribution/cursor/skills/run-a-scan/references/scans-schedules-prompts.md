@@ -12,17 +12,18 @@ Detail for the `run-a-scan` skill (and any skill about to measure, schedule or c
 
 ## First analysis
 
-`business_add` starts nothing. The first `measure` for a business is staged by the server: with no runnable questions yet, the whole analysis runs the parts that need none (site, services, search) once each. When generated questions are ready, `measure_status` says so in its `next` hints, and the next `measure` runs at once: it approves the waiting questions and starts the AI-visibility part, and its `effect` lists the questions it approved and the cost (one that would use at least half of the credits left waits for the person's yes instead). One approval takes at most 50 questions; the `effect` says how many more stay waiting, and those are asked only after a later approval. Go through the waiting questions with the person before that `measure`, in their words; any they reject go to `prompts_reject` first. Stop when the person says enough.
+`business_add` starts nothing. The first `measure` (or `first_check`) for a business with no question at all has AIReady's own question generator write a balanced first set, brand questions included, as questions waiting for review; its proposal lists them word for word, its cost says what generation was charged, and confirming approves them and starts the scan. Never write the first set yourself. When generation is refused, not configured or fails, the answer names that state and the whole analysis runs the parts that need no questions (site, services, search) once each. When generated questions are ready, `measure_status` says so in its `next` hints, and the next `measure` runs at once: it approves the waiting questions and starts the AI-visibility part, and its `effect` lists the questions it approved and the cost (one that would use at least half of the credits left waits for the person's yes instead). One approval takes at most 50 questions; the `effect` says how many more stay waiting, and those are asked only after a later approval. Go through the waiting questions with the person before that `measure`, in their words; any they reject go to `prompts_reject` first. Stop when the person says enough.
 
 ## Questions
 
 For a repeat on the same AI panel, check the current approved question texts against the last scan's questions if the person asks for an exact match. Use `measure` with `scope: "ai_visibility"` and `approvedQuestionsOnly: true` when the tool lists that option. It leaves drafts pending and stops if there is no runnable approved question. On the CLI, use `aiready measure --scope ai_visibility --approved-questions-only` with the business if needed.
 
-AI visibility needs questions to ask. When `measure_plan` or `measure` says there are none to ask (no question saved or waiting for approval):
+AI visibility needs questions to ask. AIReady generates the first set itself (above); you do not write questions for the person. When `measure` still says there are none to ask, read the question-generation state it names:
 
-1. Fix the profile first if it is wrong (`business_correct`).
-2. If the profile has customer voice (questions, pain points, objections, terms), applying it turns them into questions: correct or add it with `business_correct` (it saves at once and says what later scans will ask).
-3. Draft from confirmed facts with `prompts` view `draft` when offered. If the result needs the main offering, ask that one question. Where drafting is unavailable, use the stated profile in the business's languages and market. Show drafts, add the ones the person agrees to with `prompts_add` (it reports the questions and cost per scan), then measure.
+1. Not configured, naming a missing profile field (industry, service type): fix the profile with `business_correct`, then measure again.
+2. Refused (quota, credits or the plan's question limit): explain the stated reason; never suggest buying more.
+3. Not configured without a field, or failed: say so plainly; AI visibility stays unmeasured, which is not zero visibility. Offer to measure again later.
+4. If the person names questions they want asked, add exactly those with `prompts_add` (it reports the questions and cost per scan), then measure.
 
 ## Rechecking after a fix
 
