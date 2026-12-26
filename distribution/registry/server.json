@@ -1,14 +1,23 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.plastorium/aiready",
-  "title": "AIReady by Plastorium",
+  "name": "com.plastorium/aiready",
+  "title": "AIReady",
   "description": "Review AI visibility, compare competitors, and track changes in AIReady reports.",
-  "version": "0.31.1",
+  "version": "0.32.0",
   "websiteUrl": "https://aiready.plastorium.com/about",
   "repository": {
     "url": "https://github.com/plastorium/aiready-plugins",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://aiready.plastorium.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

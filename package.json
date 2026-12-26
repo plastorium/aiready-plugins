@@ -1,0 +1,10 @@
+{
+  "name": "aiready-plugins",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "publish:lobehub": "node publish-lobehub.mjs"
+  }
+}

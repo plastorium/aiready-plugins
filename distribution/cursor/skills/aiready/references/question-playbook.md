@@ -22,7 +22,7 @@ each result's `next` hints rather than chaining further reads by default.
 | Make a report for last month / for my client. | report-changes | `reports`, `aiready project-report-create`, `aiready project-report-narrative` | reuse a fitting report first; it is frozen at its date; publishing shares nothing |
 | Share the report with someone / stop sharing it. | report-changes | `reports` (`view: "access"`), `report_share`, `report_unshare` | only the person confirms a share, signed in on the AIReady page, which shows the link once for them to send; AIReady sends no email; withdrawing does not recall a copy already read |
 | What does it cost? Is it free? | aiready | `whoami`, `measure_plan` (if a business exists) | explain what uses quota or credits and how it fits their plan (reading and setup use none); plan and price details are on the web app; never sell |
-| Run a new check / check every week. | run-a-scan | `measure` (starts at once; its `effect` carries what ran and the cost), `measure_status`; `measure_plan` only for a cost or blocker question | spends quota or credits; weekly or monthly cadence cannot be set from chat |
+| Run a new check / check every week. | run-a-scan | `measure` (starts at once; its `effect` carries what ran and the cost), `measure_status`; `measure_plan` only for a cost or blocker question | uses credits if the organization pays in credits, and nothing from the scan quota (only scheduled runs use it); weekly or monthly cadence cannot be set from chat |
 
 ## Iterative journey
 
@@ -39,7 +39,7 @@ biggest gap — as a suggestion, not a started job.
 | --- | --- |
 | several businesses match and the answer differs between them | "Rose City Plumbing (Portland) or Rose City Drains (Salem)?" |
 | the business identity is uncertain before a first analysis | "I'll treat this as a residential plumber in Portland — correct?" |
-| a measurement's scope choice changes cost or what can be concluded | "Standard scan of the saved 24 questions, one of 3 remaining — go ahead?" |
+| a measurement's scope choice changes cost or what can be concluded | "Standard scan of the saved 24 questions, at most 40 credits — go ahead?" |
 | a competitor cohort choice changes the conclusion | "Compare with the 5 local plumbers, or include national chains?" |
 
 Do not ask for location, phone, hours, directory profiles or competitors

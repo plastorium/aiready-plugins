@@ -254,6 +254,30 @@
       "rule_id": "AE1",
       "file": "SKILL.md",
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
+    },
+    {
+      "hash": "sha256:a86156d5968d14f83e5b0bbf6352198bfa9cd13ab7a928d5983483a861169f9b",
+      "rule_id": "EA2",
+      "file": "SKILL.md",
+      "reason": "Deliberate design: a change the person asks for runs at once and its effect is reported. Confirmation is kept where it matters: a spend of at least half the remaining credits, deletes and sharing outside AIReady return a proposal the person must approve first."
+    },
+    {
+      "hash": "sha256:ef8596b87c12998aaba16e170ab0a7fcbab04d27819392e8bfa10f34711248df",
+      "rule_id": "AE1",
+      "file": "SKILL.md",
+      "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
+    },
+    {
+      "hash": "sha256:1d8ec5ca6965d9414ce874743973fd7159f7cc493f2c9d25dec84abb6cc68e5c",
+      "rule_id": "AE1",
+      "file": "SKILL.md",
+      "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
+    },
+    {
+      "hash": "sha256:5694278a8a8f38f53cf17640994e847be49f6132fd300f5befd25fb21fe36cf8",
+      "rule_id": "AE1",
+      "file": "SKILL.md",
+      "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
     }
   ]
 }

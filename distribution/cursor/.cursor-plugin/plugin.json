@@ -1,6 +1,6 @@
 {
   "name": "aiready",
-  "version": "0.31.1",
+  "version": "0.32.0",
   "author": {
     "name": "Plastorium"
   },
@@ -8,5 +8,6 @@
   "homepage": "https://aiready.plastorium.com/about",
   "repository": "https://github.com/plastorium/aiready-plugins",
   "license": "MIT",
+  "displayName": "AIReady",
   "logo": "assets/logo.png"
 }

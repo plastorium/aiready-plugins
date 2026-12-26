@@ -1,0 +1,18 @@
+{
+  "identifier": "aiready",
+  "name": "AIReady",
+  "version": "0.32.0",
+  "author": "Plastorium",
+  "authorUrl": "https://github.com/plastorium",
+  "homepage": "https://aiready.plastorium.com/about",
+  "cloudEndpoint": "https://aiready.plastorium.com/api/mcp",
+  "icon": "https://raw.githubusercontent.com/plastorium/aiready-plugins/main/distribution/cursor/assets/logo.png",
+  "description": "Scan your website and measure how visible your business is in AI answers. Add business context, choose improvements, and track progress in AIReady.",
+  "tags": [
+    "ai-visibility",
+    "seo",
+    "competitor-analysis",
+    "brand-monitoring",
+    "analytics"
+  ]
+}

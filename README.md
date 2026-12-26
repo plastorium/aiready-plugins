@@ -139,3 +139,16 @@ Use of the AIReady service is governed by its
 Find the Gemini Apps connector, Antigravity and Cursor packages, the OpenClaw
 and Hermes skill, and Muse Code setup in the
 [marketplace installation guide](docs/marketplace-install.md).
+
+## Publish to LobeHub (maintainers)
+
+From a current checkout of this public repository, run `npm run publish:lobehub`
+with Node.js 22+ and npm. Use the machine running your browser so the local
+OAuth redirect reaches the CLI. Sign in with the publisher account and connect
+a GitHub account with push access to this repository when prompted. Type `yes` at the final prompt only
+after both sign-ins succeed and you have verified the publisher account.
+
+The command uses the official LobeHub Market CLI to publish the release in
+`lhm.plugin.json` or update the matching listing, including same-version edits.
+A processing result means LobeHub is still preparing the listing. Check with
+`npx --yes @lobehub/market-cli@0.4.4 plugin list` before retrying.

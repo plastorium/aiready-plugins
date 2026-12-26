@@ -2,6 +2,15 @@ name: Publish MCP Registry entry
 
 on:
   workflow_dispatch:
+    inputs:
+      entry:
+        description: "Which registry entry to publish"
+        type: choice
+        required: true
+        default: aiready
+        options:
+          - aiready
+          - aiready-site-check
 
 permissions: {}
 
@@ -16,7 +25,6 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -33,10 +41,35 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
 
       - name: Publish the released server manifest
-        working-directory: distribution/registry
+        working-directory: ${{ inputs.entry == 'aiready-site-check' && 'distribution/registry/site-check' || 'distribution/registry' }}
+        env:
+          ENTRY: ${{ inputs.entry }}
+          # Hex Ed25519 private key whose public key is the plastorium.com
+          # apex TXT record "v=MCPv1; k=ed25519; p=<base64>" (DNS namespace
+          # proof for com.plastorium/*). Passed by environment, never as an
+          # argument, so it stays out of the process list and the log.
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: |
           set -euo pipefail
-          jq -e --arg version "$(cat ../../VERSION)" \
-            '.name == "io.github.plastorium/aiready" and .version == $version' server.json
-          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          if [ -z "$MCP_PRIVATE_KEY" ]; then
+            echo "::error::MCP_REGISTRY_PRIVATE_KEY is not configured"
+            exit 1
+          fi
+          case "$ENTRY" in
+            aiready | aiready-site-check) ;;
+            *) echo "::error::unknown entry"; exit 1 ;;
+          esac
+          jq -e --arg version "$(cat "$GITHUB_WORKSPACE/VERSION")" \
+            --arg name "com.plastorium/$ENTRY" \
+            '.name == $name and .version == $version' server.json
+          # The entry links to this page, and a published version is final.
+          if [ "$ENTRY" = aiready-site-check ]; then
+            status="$(curl --silent --show-error --output /dev/null --max-time 30 \
+              --write-out '%{http_code}' "$(jq -r .websiteUrl server.json)")"
+            if [ "$status" != 200 ]; then
+              echo "::error::The site check page is not public (HTTP $status)"
+              exit 1
+            fi
+          fi
+          "$RUNNER_TEMP/mcp-publisher" login dns --domain plastorium.com
           "$RUNNER_TEMP/mcp-publisher" publish
