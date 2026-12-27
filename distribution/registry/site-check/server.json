@@ -3,7 +3,7 @@
   "name": "com.plastorium/aiready-site-check",
   "title": "AIReady Site Check",
   "description": "Check whether AI assistants can read a website: crawlers, llms.txt, sitemap, indexing, schema.",
-  "version": "0.32.0",
+  "version": "0.33.0",
   "websiteUrl": "https://aiready.plastorium.com/site-check",
   "repository": {
     "url": "https://github.com/plastorium/aiready-plugins",

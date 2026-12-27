@@ -3,10 +3,12 @@
 [![Security scan](https://github.com/plastorium/aiready-plugins/actions/workflows/security.yml/badge.svg)](https://github.com/plastorium/aiready-plugins/actions/workflows/security.yml)
 [![Validate plugin](https://github.com/plastorium/aiready-plugins/actions/workflows/validate.yml/badge.svg)](https://github.com/plastorium/aiready-plugins/actions/workflows/validate.yml)
 
+[![MCP Badge](https://lobehub.com/badge/mcp/aiready)](https://lobehub.com/mcp/aiready)
+
 [AIReady](https://aiready.plastorium.com/) shows whether AI assistants
 (ChatGPT, Perplexity, Gemini and others) mention your business when people ask
 about what it offers, how it compares with competitors, and what to improve
-next. This repository holds the AIReady plugin for AI assistants: seven skills
+next. This repository holds the AIReady plugin for AI assistants: skills
 that teach the assistant how to use AIReady well, and the connection to the
 AIReady service.
 
@@ -142,7 +144,21 @@ and Hermes skill, and Muse Code setup in the
 
 ## Publish to LobeHub (maintainers)
 
-From a current checkout of this public repository, run `npm run publish:lobehub`
+The [latest GitHub release](https://github.com/plastorium/aiready-plugins/releases/latest)
+includes `aiready-lobehub.zip`. Its `lhm.plugin.json` describes
+the Standard server's tools, resources and prompts for the marketplace.
+The `distribution/lobehub/` folder and ZIP include the same `skills/`
+files as the Claude release, including references and helpers. The marketplace CLI
+reads only the manifest. The server provides a short MCP prompt for each workflow.
+
+After deploying the matching server, verify the ZIP against the release’s
+`SHA256SUMS` and extract it. In that folder,
+a signed-in publisher can run `npx --yes @lobehub/market-cli@0.4.4 plugin update --dir .`.
+Verify the version with `npx --yes @lobehub/market-cli@0.4.4 plugin list` and
+[check the score](https://lobehub.com/mcp/aiready?activeTab=score).
+Publishing a GitHub release alone does not update LobeHub.
+
+Alternatively, check out the matching release tag in this repository and run `npm run publish:lobehub`
 with Node.js 22+ and npm. Use the machine running your browser so the local
 OAuth redirect reaches the CLI. Sign in with the publisher account and connect
 a GitHub account with push access to this repository when prompted. Type `yes` at the final prompt only
