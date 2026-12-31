@@ -48,14 +48,37 @@ jobs:
             for (const [k, s] of Object.entries(p.mcpServers ?? {}))
               expect(`marketplace ${k} header`, s.headers?.["x-aiready-plugin-version"]);
           }
-          for (const f of ["plugins/aiready/.mcp.json", "plugins/aiready/mcp.json"])
-            for (const [k, s] of Object.entries(read(f).mcpServers))
-              expect(`${f} ${k} header`, s.headers?.["x-aiready-plugin-version"]);
           if (errors.length) {
             for (const e of errors) console.log(`::error::${e}`);
             process.exit(1);
           }
           JS
+
+      - name: Check OpenAI OAuth in the ChatGPT archive
+        run: |
+          npm run build:chatgpt
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          version = Path("VERSION").read_text().strip()
+          oauth = "https://aiready.plastorium.com/api/oauth"
+          with ZipFile(f"aiready-{version}-chatgpt.zip") as archive:
+              plugin = json.loads(archive.read(".codex-plugin/plugin.json"))
+              assert plugin["mcpServers"] == "./.mcp.json"
+              for file in [".mcp.json", "mcp.json"]:
+                  servers = json.loads(archive.read(file))["mcpServers"]
+                  for name, server in servers.items():
+                      assert "headers" not in server, f"{file} {name} must omit headers"
+                  assert servers["aiready"]["extensions"]["com.openai"]["auth"] == {
+                      "type": "oauth",
+                      "authorizationUrl": f"{oauth}/auth",
+                      "tokenUrl": f"{oauth}/token",
+                      "registrationUrl": f"{oauth}/reg",
+                      "client": {"mode": "dcr"},
+                  }, f"{file} must declare AIReady OAuth with DCR"
+          PYTHON
 
       - name: Every skill has a name and description
         run: |
