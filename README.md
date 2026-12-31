@@ -69,6 +69,12 @@ and upload it as a plugin (use `-chatgpt-update.zip` to update an existing
 install), or point a host that installs plugins from a folder or Git
 repository at `plugins/aiready/`.
 
+To build the first-install ZIP locally, run `npm run build:chatgpt` with
+Python 3 on a Unix-like system. Both `.mcp.json` and `mcp.json` declare
+OAuth with dynamic client registration under `extensions["com.openai"].auth`.
+Keep both files free of server headers in install and update archives.
+The release process adds the update-only migration files separately.
+
 ### Any other MCP client
 
 Cursor, VS Code, Windsurf, Gemini CLI and other clients that support remote MCP

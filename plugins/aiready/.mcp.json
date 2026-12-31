@@ -3,8 +3,18 @@
     "aiready": {
       "type": "streamable-http",
       "url": "https://aiready.plastorium.com/api/mcp",
-      "headers": {
-        "x-aiready-plugin-version": "0.33.0"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://aiready.plastorium.com/api/oauth/auth",
+            "tokenUrl": "https://aiready.plastorium.com/api/oauth/token",
+            "registrationUrl": "https://aiready.plastorium.com/api/oauth/reg",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
       }
     }
   }
