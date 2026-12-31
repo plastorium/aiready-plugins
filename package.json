@@ -5,6 +5,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "build:chatgpt": "cd plugins/aiready && python3 -m zipfile -c ../../aiready-$(cat ../../VERSION)-chatgpt.zip .codex-plugin .mcp.json plugin.json mcp.json assets skills LICENSE.md",
     "publish:lobehub": "node publish-lobehub.mjs"
   }
 }
