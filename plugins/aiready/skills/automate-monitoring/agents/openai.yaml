@@ -1,0 +1,5 @@
+interface:
+  display_name: "Scans and monitoring"
+  short_description: "Run scans, manage questions and set up schedules or alerts."
+policy:
+  allow_implicit_invocation: false

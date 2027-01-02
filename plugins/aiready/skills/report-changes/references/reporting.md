@@ -45,7 +45,7 @@ Load the relevant shared report (`reports`: findings, recommendations, evidence,
 
 ## Current schedule capability
 
-Read the Schedules section of [scans-schedules-prompts.md](../../run-a-scan/references/scans-schedules-prompts.md) before scheduling. Specific to reviews: `measure_plan`'s settings may show a weekly or monthly cycle set on the web; `measure_schedule` would switch it to daily. No chat tool creates, generates or delivers a recurring review or report — never claim one was set up.
+Read the Schedules section of [scans-schedules-prompts.md](../../automate-monitoring/references/scans-schedules-prompts.md) before scheduling. Specific to reviews: `measure_plan`'s settings may show a weekly or monthly cycle set on the web; `measure_schedule` would switch it to daily. No chat tool creates, generates or delivers a recurring review or report — never claim one was set up.
 
 ## Tools for "what changed?"
 

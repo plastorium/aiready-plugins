@@ -1,0 +1,5 @@
+interface:
+  display_name: "Results and reports"
+  short_description: "Interpret visibility, compare rivals and manage reports."
+policy:
+  allow_implicit_invocation: false

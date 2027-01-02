@@ -1,0 +1,5 @@
+interface:
+  display_name: "Business profile and facts"
+  short_description: "Set up a business, import sources and resolve conflicting facts."
+policy:
+  allow_implicit_invocation: false

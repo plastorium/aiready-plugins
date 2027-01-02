@@ -16,7 +16,7 @@ shared WITH the person are read with `reports`.
 - Reuse before you generate: if a report for the same type and period exists,
   offer it first.
 - Generating, editing, writing the narrative of and deleting a report, and
-  saved scan selections (also on the partner API):
+  saved scan selections:
 - `aiready project-report-create` (`projectId`, `type`, `title`; optional `tier`,
   `exposure`, `sectionOverrides`, `period`, `corpus`) generates and freezes a
   new report from the latest completed scans. Choose `type` from what the

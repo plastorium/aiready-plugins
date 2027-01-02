@@ -278,6 +278,12 @@
       "rule_id": "AE1",
       "file": "SKILL.md",
       "reason": "Plain text the scanner cannot fully read, not hidden content: a bounded static parser stops early in a regex-heavy helper script, or flags a dense reference table as obfuscated text. Rewrites of the reported lines did not clear it (2026-11). The files are in this public repository for review."
+    },
+    {
+      "hash": "sha256:bbf42e99bae4370fa1fe1ba4f1ae5cb2ee0493bc74eb943b80b2c04d6ca72f5d",
+      "rule_id": "AE1",
+      "file": "SKILL.md",
+      "reason": "SkillSpector reports partial inspection of the same plain Markdown table linked from the pairing instructions at SKILL.md line 38. Compared with 134c6a94f2, only two local links in references/mcp-workflows.md changed. The scan guide moved to automate-monitoring and the competitor guide to report-changes. Both destinations exist. The pairing link and tool instructions in the table are unchanged."
     }
   ]
 }

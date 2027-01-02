@@ -1,0 +1,5 @@
+interface:
+  display_name: "Plan and verify improvements"
+  short_description: "Prioritize, implement and verify AIReady plan tasks."
+policy:
+  allow_implicit_invocation: false

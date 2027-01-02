@@ -1,7 +1,7 @@
 {
   "identifier": "aiready",
   "name": "AIReady",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "author": "Plastorium",
   "authorUrl": "https://github.com/plastorium",
   "homepage": "https://aiready.plastorium.com/about",
@@ -18,7 +18,7 @@
   "tools": [
     {
       "name": "whoami",
-      "description": "Shows the connected account, granted access, available businesses, credits, quota, and defaults.",
+      "description": "Shows account access, businesses, credits, quota and defaults.",
       "inputSchema": {
         "type": "object",
         "properties": {},
@@ -27,7 +27,7 @@
     },
     {
       "name": "businesses",
-      "description": "Lists accessible AIReady business projects or returns a selected project's latest analysis, results, and pending actions.",
+      "description": "Lists projects or shows one business's latest results and pending actions.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -36,7 +36,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -44,7 +44,7 @@
     },
     {
       "name": "measure_status",
-      "description": "Shows measurement progress, failures, retries, coverage by scan kind, and before-and-after results for completed rechecks.",
+      "description": "Checks an existing project scan by requestId from launch or scanId (mutually exclusive). Defaults to the latest scan. Reads only. Includes failures, retries and recheck results.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -53,7 +53,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "requestId": {
             "type": "string",
@@ -102,7 +102,7 @@
     },
     {
       "name": "visibility",
-      "description": "Returns AI visibility by engine, answer placement, topic, or period, with answers, citations, associated drivers, and review quotes.",
+      "description": "Shows AI visibility, answers, citations, associated drivers and review quotes by engine, placement, topic or period.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -111,7 +111,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "view": {
             "type": "string",
@@ -330,7 +330,7 @@
     },
     {
       "name": "business_profile",
-      "description": "Shows saved measurement inputs, including business name, industry, services, locations, contacts, competitors, and questions.",
+      "description": "Shows saved scan inputs, services, contacts, competitors, questions and evidence for suggested audiences and jobs.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -339,7 +339,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -347,7 +347,7 @@
     },
     {
       "name": "competitors",
-      "description": "Lists tracked, suggested, declined, and promoted competitors, plus competitors appearing in answers and visibility gaps by engine, channel, question, or cited site.",
+      "description": "Lists tracked, suggested, declined and promoted competitors, AI mentions and visibility gaps.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -356,7 +356,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "view": {
             "type": "string",
@@ -367,27 +367,28 @@
               "in_answers",
               "declined",
               "promoted",
-              "gaps"
+              "gaps",
+              "by_market"
             ],
-            "description": "Set of competitors to return. Defaults to all, which covers tracked, suggested, and in_answers. The declined, promoted, and gaps views are separate."
+            "description": "Defaults to all: tracked, suggested, in_answers."
           },
           "scanId": {
             "type": "string",
             "format": "uuid",
-            "description": "in_answers, all and gaps only: that scan's AI answers instead of the latest."
+            "description": "in_answers, all, gaps and by_market: that scan's answers, not the latest."
           },
           "limit": {
             "type": "integer",
             "minimum": 1,
             "maximum": 25,
-            "description": "in_answers (and all) only: rows per answer view, 1-25 (default 10); the business's own row is always shown. gaps: competitors (default 5)."
+            "description": "in_answers and all: rows per answer view (default 10, plus the business). gaps: competitors (default 5). by_market: rows per source."
           },
           "competitor": {
             "type": "string",
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "gaps only: one competitor, by name or website."
+            "description": "gaps: one competitor, by name or website."
           },
           "cursor": {
             "type": "string",
@@ -402,7 +403,7 @@
     },
     {
       "name": "prompts",
-      "description": "Lists measurement questions, their review states, topics, and tracking coverage.",
+      "description": "Lists saved questions, review status, topics and coverage. Reads only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -411,7 +412,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "state": {
             "type": "string",
@@ -459,7 +460,7 @@
     },
     {
       "name": "measure_plan",
-      "description": "Quotes measurement scope, credits or quota, blockers, failed-part retries, and eligible historical work. Reads only and does not start a scan or spend credits.",
+      "description": "Estimates scan cost or quota for a project before a run. The parts field limits the estimate by category. Shows scope, blockers, retries and eligible history. Reads only and does not start a scan or spend credits.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -468,7 +469,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "scanType": {
             "type": "string",
@@ -591,7 +592,7 @@
     },
     {
       "name": "compare",
-      "description": "Compares observed reviews, ratings, authority, and schema across businesses. The changes view compares each competitor's two latest analyses.",
+      "description": "Compares reviews, ratings, authority and schema, or each rival's last two analyses.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -600,7 +601,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "view": {
             "type": "string",
@@ -634,7 +635,7 @@
     },
     {
       "name": "business_facts",
-      "description": "Shows stated and sourced facts, conflicts, pending candidates, possible registry matches, and search coverage.",
+      "description": "Shows stated and sourced facts, conflicts, candidates, registry matches and search coverage.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -643,7 +644,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "state": {
             "default": "all",
@@ -689,7 +690,7 @@
     },
     {
       "name": "next_steps",
-      "description": "Lists ranked improvement recommendations, plan status, and deferred items that are due. A publication lane filters to owned pages or external placements with pagination.",
+      "description": "Lists ranked recommendations for what to do next, plan status and due deferrals. Filters owned or external publications.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -698,7 +699,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "includeObservations": {
             "type": "boolean",
@@ -735,7 +736,7 @@
     },
     {
       "name": "brief",
-      "description": "Retrieves or creates a content brief for a recommendation at no credit cost.",
+      "description": "Reads or saves a brief at no credit cost. The task field takes a publication recommendation ID or title.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -744,7 +745,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "task": {
             "type": "string",
@@ -762,7 +763,7 @@
     },
     {
       "name": "did_it_work",
-      "description": "Compares measured visibility before and after completed improvements, including the shared question subset when question sets changed.",
+      "description": "Compares visibility before and after completed work, using shared topics when available.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -771,7 +772,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "since": {
             "anyOf": [
@@ -792,7 +793,7 @@
     },
     {
       "name": "reports",
-      "description": "Reads accessible shared and business reports, with optional evidence filtering. The access view shows shares, previews, invitations, recipients, and links.",
+      "description": "Reads existing reports and reports shared with you. Only received reports filter evidence by finding. Access lists invitations, recipients and links.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -801,7 +802,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "report": {
             "type": "string",
@@ -851,7 +852,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "competitors": {
             "minItems": 1,
@@ -915,18 +916,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -944,7 +945,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "competitors": {
             "minItems": 1,
@@ -977,18 +978,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1006,7 +1007,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1024,18 +1025,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1053,7 +1054,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1071,18 +1072,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1100,7 +1101,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1196,18 +1197,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1216,7 +1217,7 @@
     },
     {
       "name": "prompts_edit",
-      "description": "Changes selected questions' text, label, locations, or topics. Rewording starts a new history. Topic changes require approval.",
+      "description": "Edits existing question text, labels, locations or topics. Rewording starts a new history. Topics need approval.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1225,7 +1226,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1345,18 +1346,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1374,7 +1375,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1392,18 +1393,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1421,7 +1422,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1439,18 +1440,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1459,7 +1460,7 @@
     },
     {
       "name": "prompts_delete",
-      "description": "Proposes permanent removal of selected retired questions or suggestions. Removal requires approval and retains recorded answers.",
+      "description": "Permanently deletes retired questions or suggestions with approval. Keeps answers.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1468,7 +1469,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "prompts": {
             "minItems": 1,
@@ -1486,18 +1487,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1506,7 +1507,7 @@
     },
     {
       "name": "topics_tracking",
-      "description": "Changes topic tracking by name or ID. Untracked topics return to suggestions. Dismissed topics are hidden from suggestions and skipped by automatic question generation, except location dismissals, which affect the topic map only.",
+      "description": "Changes topic tracking. Untracked topics return to suggestions. Dismissal hides suggestions and blocks automatic questions. Location dismissals affect only the map.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1515,7 +1516,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "track": {
             "minItems": 1,
@@ -1572,7 +1573,7 @@
     },
     {
       "name": "task_add",
-      "description": "Proposes a new improvement task with a target, rationale, steps, completion criteria, and evidence. Saving the task requires approval and costs no credits.",
+      "description": "Proposes a free detailed task with 1–5 steps, target, rationale, completion criteria and dated evidence including a scan ID. A title alone is insufficient. Requires approval.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1581,7 +1582,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "title": {
             "type": "string",
@@ -1732,18 +1733,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -1752,7 +1753,7 @@
     },
     {
       "name": "task_update",
-      "description": "Creates improvement tasks, accepts recommendations, and records deferral, dismissal, completion, or reopening. Completed tasks await verification. Dismissal is final.",
+      "description": "Updates an existing task or accepts a recommendation. With decision=create, task is the new title. It saves a simple task immediately or reuses an open match. Supports due dates and deferral. Dismissal of a plan action is final. Only completed actions awaiting verification can reopen.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1761,7 +1762,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "task": {
             "type": "string",
@@ -1781,7 +1782,7 @@
               "done",
               "reopen"
             ],
-            "description": "Decision to record. Finished work is done. Postponed work is later, with an optional until date. Declined work is dismiss. The create decision adds a task of the person's own."
+            "description": "Decision to record. Finished work is done. Postponed work is later, with an optional until date. Declined work is dismiss. The create decision saves a simple task without an approval step."
           },
           "description": {
             "type": "string",
@@ -1838,7 +1839,7 @@
     },
     {
       "name": "business_correct",
-      "description": "Saves stated corrections to business facts, profile fields, named services, audiences, or jobs. Service removals, including renames that remove a name, require approval.",
+      "description": "Corrects stated facts, phone, profile, services, audiences or jobs. Service removals, renames that remove names and suggestion merges need approval.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1847,7 +1848,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "facts": {
             "type": "object",
@@ -2938,7 +2939,11 @@
                   "enum": [
                     "add",
                     "remove",
-                    "rename"
+                    "rename",
+                    "accept",
+                    "decline",
+                    "restore",
+                    "merge"
                   ]
                 },
                 "name": {
@@ -3038,24 +3043,24 @@
               ],
               "additionalProperties": false
             },
-            "description": "One correction per entry; field selects the entry's other keys. A fact takes {field, value}, with field one of name, address, phone, email, brandName, businessName, industry, serviceType, primaryLocation, languages, or usesCallTracking. A profile takes {field: \"profile\", value} with the changed sections; aliases belong to brandIdentity.alternativeNames. A service takes {field: \"services\", op, name}, with op add, remove, or rename, and rename also takes to. {field: \"audiences\", name, description?, concerns?} and {field: \"jobs\", title, statement?, situation?, motivation?, outcome?, priority?} take no op and merge by name or title. {field: \"factEdit\", fact, value} states a value for a listed fact. {field: \"evidenceAnswer\", task, need, value, credential?} answers a brief's evidence question, with credential only for the source_credentials need."
+            "description": "One correction per entry; field selects the entry's other keys. A fact takes {field, value}, with field one of name, address, phone, email, brandName, businessName, industry, serviceType, primaryLocation, languages, or usesCallTracking. A profile takes {field: \"profile\", value} with the changed sections; aliases belong to brandIdentity.alternativeNames. A service takes {field: \"services\", op, name}, with op add, remove, or rename, and rename also takes to. {field: \"audiences\", name, description?, concerns?} and {field: \"jobs\", title, statement?, situation?, motivation?, outcome?, priority?} merge by name or title. A suggested one is decided by {field, op, name or title, to?}, with op accept, decline, restore, or merge; the name or title may be its ID, and merge takes the saved entry in to. {field: \"factEdit\", fact, value} states a value for a listed fact. {field: \"evidenceAnswer\", task, need, value, credential?} answers a brief's evidence question, with credential only for the source_credentials need."
           },
           "idempotencyKey": {
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -3073,7 +3078,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "fact": {
             "type": "string",
@@ -3116,18 +3121,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -3136,7 +3141,7 @@
     },
     {
       "name": "business_material_add",
-      "description": "Stores pasted text or structured facts with their source. Structured facts alone are saved immediately. Text extraction requires approval and uses one paid AI extraction. Extracted facts remain pending review.",
+      "description": "Stores pasted text or structured facts with their source. Facts alone save immediately. Text extraction requires approval and uses one paid AI extraction. Extracted facts await review.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3145,7 +3150,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "source": {
             "type": "object",
@@ -3293,18 +3298,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -3322,7 +3327,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "materialRef": {
             "type": "string",
@@ -3364,18 +3369,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -3384,7 +3389,7 @@
     },
     {
       "name": "services_review",
-      "description": "Lists stated services and scan suggestions with sources, competitors, and measured demand, plus service parents and bundles.",
+      "description": "Lists stated and suggested services, sources, competitors, demand, parents and bundles.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3393,7 +3398,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -3410,7 +3415,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "service": {
             "type": "string",
@@ -3618,18 +3623,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -3638,7 +3643,7 @@
     },
     {
       "name": "business_add",
-      "description": "Finds or adds a website's project. Studies its public website if needed, billed as on the web. On some plans, a new project also loads past history, which can use credits. Starts no scan.",
+      "description": "Finds or adds a website project and starts no scan. Studies its public website if needed, billed as on the web. Some plans also load history for new projects at a credit cost.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3717,7 +3722,7 @@
     },
     {
       "name": "first_check",
-      "description": "Finds or adds a project, studying its public website if needed, and quotes its first Quick measurement, optionally limited to AI visibility or a credit ceiling. On some plans, a new project also loads past history, which can use credits. A project without questions gets generated ones to approve.",
+      "description": "Returns an existing scan or proposes the first Quick scan for a website. Can add a project, studying its public website if needed. Website study and history may cost credits. Supports AI visibility only or a credit cap. New questions need approval.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3756,7 +3761,7 @@
     },
     {
       "name": "measure",
-      "description": "Runs a full scan, one measurement part, a recheck, a failed-part retry, or quoted history using credits or quota. After a scan, some plans also load past history, which can use credits. A project without questions gets AIReady-generated questions, pending approval. Approval is required when including pending questions or with a Quick credit ceiling. Runnable approved questions leave drafts pending.",
+      "description": "Runs a project scan using credits or quota. Supports a full scan, one measurement part, a recheck, a failed-part retry or quoted history. After a scan, some plans also load past history, which can use credits. A project without questions gets AIReady-generated questions, pending approval. Approval is required when including pending questions or with a Quick credit ceiling. Runnable approved questions leave drafts pending.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3765,7 +3770,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "scope": {
             "type": "string",
@@ -3894,18 +3899,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -3914,7 +3919,7 @@
     },
     {
       "name": "site_decisions",
-      "description": "Lists recorded decisions about indexing, broken links, canonicals, and page merges, with their status and rationale.",
+      "description": "Lists indexing, broken link, canonical and merge decisions with status and reasons.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -3923,7 +3928,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -3940,7 +3945,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "decision": {
             "anyOf": [
@@ -4312,7 +4317,7 @@
     },
     {
       "name": "progress",
-      "description": "Shows improvement scores, next steps, pending work, and changes since the last view. Saves a personal viewed marker that affects the next since view.",
+      "description": "Shows improvement scores and changes since last view, next steps and pending work. Updates the viewer's baseline.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4321,7 +4326,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "view": {
             "type": "string",
@@ -4361,7 +4366,7 @@
     },
     {
       "name": "step_update",
-      "description": "Skips, reopens, or marks one setup step as irrelevant. A skip ends on its return date or the next measurement.",
+      "description": "Skips a setup step until a date or measurement, marks it irrelevant or reopens it.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4370,7 +4375,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "step": {
             "type": "string",
@@ -4411,7 +4416,7 @@
     },
     {
       "name": "focus_set",
-      "description": "Filters the improvement plan to an area until a date or the next cycle review. Tasks, step order, and recommendations are preserved.",
+      "description": "Filters the plan by area until a date or cycle review, preserving tasks and order.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4420,7 +4425,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "area": {
             "type": "string",
@@ -4448,7 +4453,7 @@
     },
     {
       "name": "focus_clear",
-      "description": "Ends the current focus, restores the previous focus or the whole plan, and summarizes completed work.",
+      "description": "Restores prior focus or the full plan and summarizes completed work.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4457,7 +4462,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -4474,7 +4479,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "scanId": {
             "type": "string",
@@ -4485,18 +4490,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -4505,7 +4510,7 @@
     },
     {
       "name": "locations",
-      "description": "Lists the business's sites and measurement locations in sets A, B, and C, with their IDs.",
+      "description": "Lists current business addresses, measurement locations, sets A–C and IDs.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4514,7 +4519,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -4522,7 +4527,7 @@
     },
     {
       "name": "locations_update",
-      "description": "Updates business sites, location sets, measurement locations, or markets. Removals and disabling a set require approval. A preview is available for other changes.",
+      "description": "Adds or edits business addresses, sets and markets. With preview=true, changes await confirmation. Removal and disabling sets require approval.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -4531,7 +4536,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "addBusinessLocations": {
             "maxItems": 50,
@@ -5573,7 +5578,7 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
@@ -5593,7 +5598,7 @@
     },
     {
       "name": "report_share",
-      "description": "Proposes sharing a report with one email address outside the organization. The signed-in user approves the invitation on AIReady.",
+      "description": "Proposes a new invitation by email for one external report recipient. Requires approval on AIReady.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5602,7 +5607,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "report": {
             "type": "string",
@@ -5637,7 +5642,7 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
@@ -5648,7 +5653,7 @@
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "required": [
@@ -5669,7 +5674,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "enabled": {
             "type": "boolean",
@@ -5695,18 +5700,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -5724,7 +5729,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "report": {
             "type": "string",
@@ -5748,18 +5753,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -5768,7 +5773,7 @@
     },
     {
       "name": "quote_decide",
-      "description": "Records a reversible approval or rejection of one customer quote at no credit cost.",
+      "description": "Approves or rejects a customer quote for free. Reversible.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5777,7 +5782,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "quoteId": {
             "type": "string",
@@ -5811,7 +5816,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "view": {
             "type": "string",
@@ -5844,7 +5849,7 @@
     },
     {
       "name": "task_changes",
-      "description": "Lists recorded improvement task changes and open tasks over a period of up to 366 UTC days. Defaults to the last 30 days.",
+      "description": "Shows task history and tasks still open at period end. Defaults to 30 UTC days, maximum 366.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5853,7 +5858,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "from": {
             "type": "string",
@@ -5911,7 +5916,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "businessType": {
             "type": "string",
@@ -5927,18 +5932,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -5947,7 +5952,7 @@
     },
     {
       "name": "competitor_measure",
-      "description": "Quotes a competitor measurement before running it. The measurement requires approval and consumes credits.",
+      "description": "Requests approval to scan tracked competitors in a paid run. Shows maximum reservation. Starts only after confirmation.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -5956,7 +5961,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "competitors": {
             "minItems": 1,
@@ -5974,18 +5979,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -5994,7 +5999,7 @@
     },
     {
       "name": "competitor_measure_plan",
-      "description": "Quotes estimated credits per competitor and the maximum total credit reservation.",
+      "description": "Estimates credits per tracked competitor without a scan, including maximum reservation. Reads only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6003,7 +6008,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "competitors": {
             "minItems": 1,
@@ -6026,7 +6031,7 @@
     },
     {
       "name": "competitor_measure_status",
-      "description": "Returns progress and results for a competitor measurement run.",
+      "description": "Checks existing competitor run progress and results by competitorScanId. Reads only.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6035,7 +6040,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "competitorScanId": {
             "type": "string",
@@ -6051,7 +6056,7 @@
     },
     {
       "name": "competitors_find",
-      "description": "Quotes a paid search for competitors before a business's first measurement. The search requires approval and consumes credits. Results are suggestions; none is tracked until selected.",
+      "description": "Discovers competitors before a first scan. Lists suggestions or quotes a paid search requiring approval. Tracks none.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6060,24 +6065,24 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "idempotencyKey": {
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -6086,7 +6091,7 @@
     },
     {
       "name": "publication_target_review",
-      "description": "Checks external publication pages for phrases tied to a recommendation and its original scan and market. Saving matching evidence requires approval.",
+      "description": "Checks external pages for required phrases by action, scan and market. Saving evidence needs approval.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6095,7 +6100,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "actionId": {
             "type": "string",
@@ -6164,18 +6169,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -6184,7 +6189,7 @@
     },
     {
       "name": "monitored_websites",
-      "description": "Lists the primary and additional websites and crawl entry URLs used by Site Scan.",
+      "description": "Lists Site Scan websites and crawl entry URLs.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6193,7 +6198,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           }
         },
         "additionalProperties": false
@@ -6210,7 +6215,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "website": {
             "type": "object",
@@ -6244,18 +6249,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -6264,7 +6269,7 @@
     },
     {
       "name": "share_feedback",
-      "description": "Proposes sending the AIReady team a business, category, related tool, and feedback summary. Sending requires approval and excludes conversation history.",
+      "description": "Proposes feedback to AIReady with business, category, tool and summary. Requires approval. Excludes chat history.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6273,7 +6278,7 @@
             "minLength": 1,
             "maxLength": 300,
             "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
+            "description": "Name or site. Optional for one business."
           },
           "category": {
             "type": "string",
@@ -6302,18 +6307,18 @@
             "type": "string",
             "minLength": 8,
             "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
+            "description": "Reuse only for retries of this change."
           },
           "confirmToken": {
             "type": "string",
             "minLength": 16,
             "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
+            "description": "Pending proposal token. Requires approval."
           },
           "cancel": {
             "type": "boolean",
             "const": true,
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "additionalProperties": false,
@@ -6322,7 +6327,7 @@
     },
     {
       "name": "proposal_withdraw",
-      "description": "Withdraws a pending proposal using its token and prevents it from being confirmed.",
+      "description": "Withdraws a pending proposal by token, blocking confirmation.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6340,284 +6345,8 @@
       }
     },
     {
-      "name": "questions",
-      "description": "Lists measurement questions and their review states. Deprecated.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "business": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 300,
-            "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
-          },
-          "state": {
-            "type": "string",
-            "enum": [
-              "active",
-              "pending_review",
-              "candidate",
-              "disabled",
-              "dismissed"
-            ],
-            "description": "Filter questions by state. Dismissed = declined suggestions. Counts cover all states."
-          },
-          "topicState": {
-            "minItems": 1,
-            "maxItems": 3,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "enum": [
-                "tracked",
-                "dismissed",
-                "discovered"
-              ]
-            },
-            "description": "Only topics in these tracking states: tracked (followed), dismissed (hidden), discovered (found, not yet followed). Default all."
-          },
-          "view": {
-            "type": "string",
-            "enum": [
-              "lists",
-              "coverage"
-            ],
-            "description": "Defaults to lists. Coverage identifies gaps in buyer questions."
-          },
-          "cursor": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 4096,
-            "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Previous continuation.cursor for the same list."
-          }
-        },
-        "additionalProperties": false
-      }
-    },
-    {
-      "name": "questions_add",
-      "description": "Saves new measurement questions. Deprecated.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "business": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 300,
-            "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
-          },
-          "questions": {
-            "minItems": 1,
-            "maxItems": 50,
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "text": {
-                  "type": "string",
-                  "minLength": 10,
-                  "maxLength": 1000,
-                  "pattern": "^\\s*\\S[\\s\\S]{8,}\\S\\s*$"
-                },
-                "name": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 100,
-                  "pattern": "^\\s*\\S[\\s\\S]*$"
-                },
-                "enabled": {
-                  "type": "boolean"
-                },
-                "intent": {
-                  "type": "string",
-                  "enum": [
-                    "brand_direct",
-                    "service_niche",
-                    "situational"
-                  ]
-                },
-                "specificity": {
-                  "type": "string",
-                  "enum": [
-                    "generic",
-                    "moderate",
-                    "specific"
-                  ]
-                },
-                "jobId": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 255,
-                  "pattern": "^\\s*\\S[\\s\\S]*$"
-                },
-                "journeyStage": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 30,
-                  "pattern": "^\\s*\\S[\\s\\S]*$"
-                },
-                "locationSetIds": {
-                  "maxItems": 3,
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "enum": [
-                      "A",
-                      "B",
-                      "C"
-                    ]
-                  }
-                },
-                "marketIds": {
-                  "maxItems": 20,
-                  "type": "array",
-                  "items": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 64
-                  }
-                },
-                "buyerStage": {
-                  "type": "string",
-                  "enum": [
-                    "problem",
-                    "discovery",
-                    "comparison",
-                    "validation",
-                    "purchase",
-                    "post_purchase"
-                  ]
-                }
-              },
-              "required": [
-                "text"
-              ],
-              "additionalProperties": false
-            },
-            "description": "The prompts (questions), each as a customer would ask AI (10–1000 characters). Optional per question: name (short label), enabled (false to save it without asking it), intent, specificity, locationSetIds (sets A–C, one conversation per place)."
-          },
-          "idempotencyKey": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
-          },
-          "confirmToken": {
-            "type": "string",
-            "minLength": 16,
-            "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
-          },
-          "cancel": {
-            "type": "boolean",
-            "const": true,
-            "description": "Legacy proposal cancellation flag."
-          }
-        },
-        "additionalProperties": false,
-        "description": "An initial request contains the operation fields. When approval is required, confirmation accepts the proposal token alone."
-      }
-    },
-    {
-      "name": "questions_approve",
-      "description": "Approves pending measurement question suggestions. Deprecated.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "business": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 300,
-            "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
-          },
-          "questions": {
-            "minItems": 1,
-            "maxItems": 50,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 500,
-              "pattern": "^\\s*\\S[\\s\\S]*$"
-            },
-            "description": "Prompt ids or their question text."
-          },
-          "idempotencyKey": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
-          },
-          "confirmToken": {
-            "type": "string",
-            "minLength": 16,
-            "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
-          },
-          "cancel": {
-            "type": "boolean",
-            "const": true,
-            "description": "Legacy proposal cancellation flag."
-          }
-        },
-        "additionalProperties": false,
-        "description": "An initial request contains the operation fields. When approval is required, confirmation accepts the proposal token alone."
-      }
-    },
-    {
-      "name": "questions_reject",
-      "description": "Dismisses pending measurement question suggestions. Deprecated.",
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "business": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 300,
-            "pattern": "^\\s*\\S[\\s\\S]*$",
-            "description": "Business name or website. Optional when one business is accessible."
-          },
-          "questions": {
-            "minItems": 1,
-            "maxItems": 50,
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 500,
-              "pattern": "^\\s*\\S[\\s\\S]*$"
-            },
-            "description": "Prompt ids or their question text."
-          },
-          "idempotencyKey": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 200,
-            "description": "Unique identifier for a change, shared by retries of that change."
-          },
-          "confirmToken": {
-            "type": "string",
-            "minLength": 16,
-            "maxLength": 128,
-            "description": "Token for a pending proposal. Confirmation requires approval."
-          },
-          "cancel": {
-            "type": "boolean",
-            "const": true,
-            "description": "Legacy proposal cancellation flag."
-          }
-        },
-        "additionalProperties": false,
-        "description": "An initial request contains the operation fields. When approval is required, confirmation accepts the proposal token alone."
-      }
-    },
-    {
       "name": "project_report_freeze",
-      "description": "Saves a shareable report revision from a current preview fingerprint. Requires project write access and an owner or admin role. Creates no invitation.",
+      "description": "Freezes a report preview for sharing without inviting anyone. Requires owner or admin with project write access.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6648,7 +6377,7 @@
     },
     {
       "name": "report_share_reissue",
-      "description": "Proposes replacing a report invitation for the same email and invalidating its old link. Requires owner or admin approval on AIReady. The new link appears once on AIReady. The default expiry is 14 days.",
+      "description": "Replaces an existing invitation for the same email with owner or admin approval on AIReady. Invalidates the old link. New link shown once. Default expiry is 14 days.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6677,7 +6406,7 @@
           },
           "idempotencyKey": {
             "type": "string",
-            "description": "Unique identifier for a change, shared by retries of that change.",
+            "description": "Reuse only for retries of this change.",
             "minLength": 8,
             "maxLength": 200
           },
@@ -6692,7 +6421,7 @@
             "enum": [
               true
             ],
-            "description": "Legacy proposal cancellation flag."
+            "description": "Legacy cancellation."
           }
         },
         "required": [
@@ -6706,7 +6435,7 @@
     },
     {
       "name": "own_sites",
-      "description": "Lists domains counted as the business's own sites in publication and citation reporting.",
+      "description": "Lists domains counted as owned in publication and citation reports.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6724,7 +6453,7 @@
     },
     {
       "name": "own_site_set",
-      "description": "Marks or unmarks a domain as the business's own site for publication and citation reporting. Has no effect on scan scores and costs no credits.",
+      "description": "Marks or unmarks owned domains for citation and publication reporting. Free, with no score change.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6755,7 +6484,7 @@
     },
     {
       "name": "site_trackers",
-      "description": "Lists the business's AIReady site trackers with their origin, mode, counting and consent settings, agent tools, last page check, and install tag.",
+      "description": "Lists trackers, counting, consent, delivery, agent tools, last check and install tag.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6773,7 +6502,7 @@
     },
     {
       "name": "site_tracker_check",
-      "description": "Queues a check that the site's published pages carry the current tracker tag. Costs no credits.",
+      "description": "Queues a free check for the current tracker tag on published pages.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6797,7 +6526,7 @@
     },
     {
       "name": "site_tracker_data",
-      "description": "Returns a site tracker's last 30 days of page views by AI source, agent tool calls, and visits. Unmeasured days are not zero.",
+      "description": "Shows 30 days of views by AI source, agent tool calls and visits. Missing days aren't zeros.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6820,7 +6549,7 @@
     },
     {
       "name": "site_agent_tools",
-      "description": "Lists the tools a business gives to AI agents on its own page, such as a price calculator, with drafts, approvals, expiry, and templates.",
+      "description": "Lists on-page AI agent tools, templates, drafts, approvals and expiry.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6838,7 +6567,7 @@
     },
     {
       "name": "business_sources",
-      "description": "Lists the websites, repositories, documentation, or listings AIReady uses as business sources.",
+      "description": "Lists source websites, repositories, docs and listings.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6856,7 +6585,7 @@
     },
     {
       "name": "business_source_add",
-      "description": "Adds a primary or supporting business source by URL or repository name. Source type is detected unless specified. Costs no credits.",
+      "description": "Adds primary or supporting sources by URL or repository name for free. Auto-detects type.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6922,7 +6651,7 @@
     },
     {
       "name": "business_source_remove",
-      "description": "Removes additional business sources by name or ID. The source for the project's own URL cannot be removed.",
+      "description": "Removes additional sources by name or ID. Project URL is protected.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -6996,7 +6725,7 @@
     },
     {
       "name": "prompt_analysis",
-      "description": "Returns stored question suitability, named businesses, citations, and observed searches by engine and channel. A verdict requires at least five usable answers.",
+      "description": "Shows stored question suitability, brands, citations and searches by engine and channel. Verdict needs five usable answers.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7021,7 +6750,7 @@
     },
     {
       "name": "prompt_analysis_refresh",
-      "description": "Starts a background rebuild of question analyses from up to ten qualifying scans. One rebuild runs at a time per project and uses no AI calls or credits.",
+      "description": "Rebuilds question analyses from up to ten eligible scans. One per project at a time, no AI calls or credits.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -7057,14 +6786,6 @@
       "description": "Plan ongoing monitoring"
     },
     {
-      "name": "compare-competitors",
-      "description": "Compare competitors"
-    },
-    {
-      "name": "feed-the-knowledge-layer",
-      "description": "Review business facts"
-    },
-    {
       "name": "plan-improvements",
       "description": "Prioritize improvements"
     },
@@ -7073,24 +6794,8 @@
       "description": "Summarize changes"
     },
     {
-      "name": "review-my-performance",
-      "description": "Review AI visibility"
-    },
-    {
-      "name": "run-a-scan",
-      "description": "Plan a measurement"
-    },
-    {
-      "name": "ship-a-task",
-      "description": "Prepare a website change"
-    },
-    {
       "name": "understand-my-business",
       "description": "Check my business profile"
-    },
-    {
-      "name": "verify-shipped-work",
-      "description": "Verify an improvement"
     }
   ]
 }

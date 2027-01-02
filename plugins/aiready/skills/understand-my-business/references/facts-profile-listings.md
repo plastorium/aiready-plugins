@@ -79,7 +79,7 @@ Other changes:
 
 ## Listings ("this listing is mine")
 
-The business's own listing entries (also on the partner API):
+The business's own listing entries:
 
 - `aiready listing-entries` lists the listing data the person entered per platform (C10 local directories, C8 social).
 - `aiready listing-entry-save`: without `entryId` adds one (`checkId`, `platform`, `data`, `confidence`; C10 data needs `name`); with `entryId` corrects it (the old version is kept). Use `confidence: verified` only when the person confirms the listing is theirs and correct.

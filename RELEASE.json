@@ -1,7 +1,7 @@
 {
-  "version": "0.33.0",
+  "version": "0.34.0",
   "releaseNotes": [
-    "In MCP clients that support prompts, choose an AIReady workflow to start a conversation. You can compare competitors, plan a measurement or review results without starting a paid scan. Use the AIReady CLI for industry scans, tracker configuration and site agent tool publishing. You can still check tracker installation and traffic in chat."
+    "Ask how you compare in one market: AIReady answers against that market's own competitors, and says when the list changed. Ask which customer types and jobs AIReady suggests, then accept, decline or merge them in chat. A location set you switched off can be measured again by confirming its market in chat. AIReady now explains when a scan still needs your approval and which runs have started. It also distinguishes checking a specific fix from reviewing changes over time. The optional guides now focus on the decisions for each task. Address edits include a check that the location was saved. Ask for a specific AIReady skill when you want its detailed guidance. Ordinary requests can use the connected tools directly. Gemini CLI users can install AIReady from `plastorium/aiready-gemini-cli` and sign in through their browser without an API key. ChatGPT and Codex can now register with AIReady automatically when you connect your account. Skills no longer mention the partner API, which AIReady has retired. Use report-changes for visibility and competitor comparisons, automate-monitoring for scans, plan-improvements for delivery and verification, and understand-my-business for knowledge imports. The aiready guide lists all four. Reinstall from a clean package to remove old guides."
   ],
   "permissionChanges": [
     "After you reconnect and approve access, AIReady can sign in the CLI for one selected project within the permissions you granted. CLI access expires after a day and ends if you remove the connection."

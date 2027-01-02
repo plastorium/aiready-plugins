@@ -1,0 +1,5 @@
+interface:
+  display_name: "AIReady — start here"
+  short_description: "AIReady access, costs, setup and first steps on request."
+policy:
+  allow_implicit_invocation: false
